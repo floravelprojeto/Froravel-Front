@@ -39,11 +39,11 @@ Para confirmar se essa dor era coletiva, fomos a campo no **Instituto PROA**:
 
 ## 🌱 A Solução & Os 3 Pilares da Florável
 
-A Florável nasce para devolver voz, cuidado e pertencimento à mãe através da **conexão com profissionais de saúde mental a valor de baixo custo social**, sustentada por três pilares:
+A Florável nasce para devolver voz, cuidado e pertencimento à mãe através da **conexão acolhedora com profissionais de saúde mental verificadas pelo CRP**, sustentada por três pilares:
 
 * **🌸 Acolher:** Um espaço seguro onde a mãe encontra conteúdos confiáveis, acolhimento sem julgamentos e a certeza de que é compreendida.
 * **🌿 Perceber:** Recursos práticos que a ajudam a reconhecer e acompanhar suas próprias emoções (diário emocional e triagem EPDS com rota imediata de emergência CVV 188 / SAMU 192).
-* **🤝 Conectar:** Troca de experiências reais com outras mães em rodas de conversa e comunidade, além da conexão direta com psicólogas verificadas pelo CRP a valor social acessível.
+* **🤝 Conectar:** Troca de experiências reais com outras mães em rodas de conversa e comunidade, além da conexão direta com psicólogas verificadas pelo CRP (com honorários combinados diretamente com cada profissional, em conformidade com o CFP).
 
 > **Sustentabilidade B2B (ESG):** Empresas patrocinam licenças do programa para suas colaboradoras mães e acompanham indicadores agregados de clima e adesão no Dashboard RH, sem jamais acessar dados clínicos individuais.
 
@@ -89,6 +89,55 @@ flowchart LR
 * **Privacidade & LGPD:** Senhas em **BCrypt**, minimização de CPF (salvo apenas mascarado), criptografia **AES-256-GCM** em dados sensíveis e **K-Anonimato ($K \ge 5$)** no painel corporativo.
 * **Serverless Event-Driven:** Disparo de e-mails desacoplado via **AWS Lambda** para não bloquear a API principal.
 * **Ética Clínica:** Zero "robô terapeuta" — triagem determinística (EPDS) e acolhimento exclusivamente por psicólogas humanas.
+
+---
+
+## 📦 Estrutura do Monorepo & Como Rodar
+
+```text
+Froravel-Front/
+├── apps/
+│   ├── landing/       # @floravel/landing (Landing, Auth, Login/Cadastro) — :5173
+│   ├── mae/           # @floravel/mae     (Portal da Mãe / PWA)         — :5174
+│   ├── psicologo/     # @floravel/psicologo (Portal da Terapeuta / PWA) — :5175
+│   └── rh/            # @floravel/rh      (Dashboard Corporativo B2B)   — :5176
+├── packages/
+│   └── shared/        # @floravel/shared  (Design Tokens, appLinks, utilitários)
+└── scripts/
+    └── atualizar-ip-backend.mjs  # Atualiza o IP da EC2 nos vercel.json e appLinks
+```
+
+### Pré-requisitos
+* **Node.js** `>= 20` e **npm** `>= 10`
+
+### Instalação e Execução Local
+```bash
+# 1. Instalar dependências de todos os workspaces
+npm install
+
+# 2. Rodar cada portal em desenvolvimento (terminais separados)
+npm run dev:landing     # http://localhost:5173
+npm run dev:mae         # http://localhost:5174
+npm run dev:psicologo   # http://localhost:5175
+npm run dev:rh          # http://localhost:5176
+```
+
+### Build, Testes e Operação
+```bash
+# Build de todos os apps (ou individual: build:landing, build:mae, build:psicologo, build:rh)
+npm run build:all
+
+# Testes unitários (Vitest + Testing Library)
+npm run test:all
+
+# Lint em todos os workspaces
+npm run lint:all
+
+# Atualizar o IP público/Elastic IP da EC2 nos 4 vercel.json e em packages/shared/src/appLinks.js
+npm run ip:backend -- 184.194.1.225
+```
+
+> **Proxy HTTPS na Vercel:** cada app possui um `vercel.json` que encaminha `/api-backend/*` diretamente para o backend Spring Boot na AWS EC2 (`http://184.194.1.225:8080/*`), evitando *Mixed Content* no navegador.
 
 ---
 
