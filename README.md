@@ -49,29 +49,6 @@
 
 ---
 
-##  Missão, Visão e Valores
-
-* ** Missão:** Acolher gestantes e puérperas com escuta qualificada, ferramentas acessíveis e conexão segura com psicólogas verificadas pelo CRP.
-* ** Visão:** Tornar o cuidado emocional materno um padrão acessível no Brasil, unindo famílias, especialistas e empresas (ESG).
-* ** Valores:** Acolhimento sem julgamentos · Ética clínica e sigilo (CFP & LGPD) · Acessibilidade real · Zero robô terapeuta · Transparência.
-
----
-
-##  O Problema & Os 3 Pilares
-
-Na gestação e no puerpério, **todos olham para o bebê, mas quase ninguém olha para a mãe**. Em entrevista com nossa persona, ela relatou ter ido ao hospital várias vezes passando mal e ouvindo que *"era só da gravidez"* — até descobrir, na terceira ida, que estava com COVID-19.
-
-No **Instituto PROA**, validamos essa dor em campo:
-* ** 150 mães ouvidas:** relataram solidão, medo de julgamento e barreiras financeiras.
-* ** Psicólogo entrevistado:** Validou a ideia do produto e ajudou na construção de novas features**.
-
-### Os 3 Pilares
-* ** Acolher:** Espaço seguro com conteúdos confiáveis, denúncias e cartas corporativas ao RH.
-* ** Perceber:** Diário emocional, mapa de humor e triagem EPDS com rota imediata para **CVV 188 / SAMU 192**.
-* ** Conectar:** Rodas de conversa, comunidade, Clube de Flores e conexão direta com psicólogas (CRP ativo).
-
----
-
 ##  Design System
 
 Camada visual centralizada em [`packages/shared/src/styles/floravel-ui.css`](./packages/shared/src/styles/floravel-ui.css) e compartilhada pelos 4 portais com contraste WCAG AA.
@@ -221,18 +198,4 @@ npm run test:all        # Suíte de testes (Vitest)
 
 ---
 
-##  Agradecimentos
-
-Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mais especiais da nossa trajetória no **Instituto PROA**.
-
-### À Nossa Equipe & À Turma 5 (Equipe 5)
-* **Aos 8 integrantes da Florável:** **Daniel Expedito**, **Luiz Gonzaga**, **Maria Rene**, **Gabriela Glicelio**, **Adrielly Soares**, **Gustavo Kazuhiro**, **Victor** e **Gabriel** — obrigado por nunca soltarem a mão um do outro nos momentos de pressão e por acreditarem desde o primeiro dia que podíamos criar algo com propósito real.
-* **À Equipe 5 e à Turma 5 de Java:** gratidão a todos os colegas por cada troca entre equipes, pelas dicas quando o código travava e por tornarem nossa jornada mais leve e acolhedora.
-
-### Ao Corpo Docente
-* **Gabriel Augusto** *(Professor da Turma 5 de Java)* — obrigado por cada ensinamento, paciência e dica que nos destravou e nos fez crescer como profissionais e pessoas.
-* **Débora** — obrigado por acreditar no projeto, ajudar no **pitch** e viabilizar as **aulas de AWS** que levaram a Florável para a nuvem.
-* **Aurora** *(Professora de Comunicação)* — obrigado pelo cuidado com nossos currículos e por nos ensinar a comunicar nossa história com verdade.
-* **Cláudia** *(Professora de Projeto)* — obrigado pela condução humana e organizada até a entrega final no **Demo Day**.
-* **Bigode** (Mentor) — obrigado pelas diversas calls e dicas que foram extremamente importante para a construção do projeto e forma como moldamos ele.
 > *Levaremos o aprendizado e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
