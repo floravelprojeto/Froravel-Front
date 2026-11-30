@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  MessageSquare, Calendar, Video, HeartHandshake, 
-  Users, Leaf, ShieldAlert, Star
-} from 'lucide-react';
+import { MessageSquare, Calendar, Video, Users } from 'lucide-react';
 import MeetingRoomModal from '../../Components/Meeting/MeetingRoomModal';
 import DenunciaModal from '../../Components/Safety/DenunciaModal';
 import { getIllustrationBgClass } from '../../utils/illustrationFrame';
@@ -148,9 +145,8 @@ export default function ComunidadeScreen() {
         <button
           type="button"
           onClick={() => setIsDenunciaOpen(true)}
-          className="px-4 py-2 rounded-lg bg-white border border-[#E4DAD5] text-xs sm:text-sm font-semibold text-[#4A5E4D] hover:text-[#9B1C1C] hover:border-red-200 flex items-center gap-1.5 self-start sm:self-auto transition cursor-pointer shrink-0"
+          className="px-4 py-2 rounded-lg bg-white border border-[#E4DAD5] text-xs sm:text-sm font-semibold text-[#4A5E4D] hover:text-[#7A2E3A] hover:border-red-200 flex items-center gap-1.5 self-start sm:self-auto transition cursor-pointer shrink-0"
         >
-          <ShieldAlert size={15} className="text-[#9B1C1C]" />
           <span>Denunciar</span>
         </button>
       </header>
@@ -164,7 +160,7 @@ export default function ComunidadeScreen() {
               key={filter.id}
               type="button"
               onClick={() => setSelectedFilter(filter.id)}
-              className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap cursor-pointer shrink-0 ${
+              className={`px-4 py-2.5 rounded-control text-xs sm:text-sm font-bold transition whitespace-nowrap cursor-pointer shrink-0 ${
                 isActive
                   ? 'bg-[#294D33] text-white shadow-xs'
                   : 'bg-white text-stone-600 border border-stone-200 hover:border-[#E8A9BB] hover:text-[#294D33]'
@@ -196,14 +192,13 @@ export default function ComunidadeScreen() {
                 />
 
                 {isRecommended && (
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#294D33] text-white text-xs font-medium flex items-center gap-1.5 shadow-sm">
-                    <Star size={12} className="fill-amber-400 text-amber-400" />
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#294D33]/95 text-[#FBF7F2] text-xs font-medium shadow-[0_4px_12px_-4px_rgba(0,0,0,.35)]">
                     <span>Recomendado para você</span>
                   </div>
                 )}
 
                 {group.isLiveNow && (
-                  <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#F4DDE5] border border-[#E8A9BB] text-[#1F3A27] text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                  <span className="absolute bottom-3 right-3 px-3 py-1 rounded-md bg-[#F4DDE5] border border-[#E8A9BB] text-[#1F3A27] text-xs font-semibold flex items-center gap-1.5 shadow-sm">
                     <span className="w-2 h-2 rounded-full bg-[#294D33]" />
                     Ao vivo agora
                   </span>
@@ -230,7 +225,7 @@ export default function ComunidadeScreen() {
                       <Calendar size={14} className="text-[#294D33]" /> {group.date}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <HeartHandshake size={14} className="text-[#294D33]" /> {group.prof}
+                      {group.prof}
                     </span>
                     <span className="flex items-center gap-1.5">
                       <Users size={14} className="text-[#294D33]" /> {isSubscribed ? 'Inscrita' : `${group.spots} vagas`}
@@ -241,7 +236,7 @@ export default function ComunidadeScreen() {
                     <button 
                       type="button"
                       onClick={() => handleOpenRoom(group)}
-                      className="w-full py-3 rounded-lg text-sm sm:text-base font-semibold flex items-center justify-center gap-2 bg-[#294D33] text-white hover:bg-[#1f3c27] transition cursor-pointer active:scale-98"
+                      className="fl-depth w-full py-3 rounded-lg text-sm sm:text-base font-semibold flex items-center justify-center gap-2 bg-[#294D33] text-white hover:bg-[#1f3c27] transition cursor-pointer active:scale-98"
                     >
                       <Video size={17} />
                       <span>Entrar no Canal da Reunião</span>

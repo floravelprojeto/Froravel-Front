@@ -109,14 +109,14 @@ export default function FlowerCounterBadge({
         onClick={handleToggle}
         aria-expanded={isOpen}
         aria-label={`${flowersCount} flores acumuladas. Clique ou passe o mouse para ver detalhes.`}
-        className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FCF7F9] hover:bg-[#F4DDE5]/70 border border-[#E8A9BB]/40 hover:border-[#E8A9BB] transition-all duration-200 cursor-pointer shadow-2xs active:scale-95"
+        className="group flex items-center gap-2 min-h-[40px] pl-2.5 pr-3.5 rounded-control bg-[#FBF0F3] hover:bg-[#F7E3EA] border border-[#EED3DC] hover:border-[#E3BAC7] shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_1px_2px_rgba(122,46,58,.06)] cursor-pointer"
       >
         <img
           src="/icons/rosa.png"
           alt="Flor solidária"
           className="w-5 h-5 object-contain shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
         />
-        <span className="font-fraunces font-bold text-[14px] text-[#294D33] tabular-nums">
+        <span className="font-fraunces font-normal text-[17px] leading-none text-[#1F3A27] tabular-nums">
           {flowersCount}
         </span>
       </button>
@@ -143,7 +143,7 @@ export default function FlowerCounterBadge({
                 <span className="font-fraunces font-bold text-[#294D33] text-[18px] leading-tight">
                   {flowersCount} Flores
                 </span>
-                <span className="text-[10px] font-bold text-[#516B55] uppercase tracking-wider bg-[#EBF3ED] px-2 py-0.5 rounded-full">
+                <span className="fl-tag text-[12px] text-[#3B6845] bg-[#EBF3ED]">
                   Solidárias
                 </span>
               </div>
@@ -211,7 +211,7 @@ export default function FlowerCounterBadge({
                   e.stopPropagation();
                 }}
                 onClick={handleTriggerLojinha}
-                className="w-full py-2 px-3 rounded-xl bg-[#294D33] hover:bg-[#1F3A27] text-white text-xs font-bold transition cursor-pointer text-center"
+                className="fl-depth w-full py-2 px-3 rounded-xl bg-[#294D33] hover:bg-[#1F3A27] text-white text-xs font-bold transition cursor-pointer text-center"
               >
                 Abrir Lojinha e Trocar Flores
               </button>

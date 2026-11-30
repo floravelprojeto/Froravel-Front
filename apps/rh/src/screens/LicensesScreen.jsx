@@ -1,22 +1,6 @@
 import { useState, useId, useEffect, useCallback, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
-import {
-  UserPlus,
-  Search,
-  MoreVertical,
-  Mail,
-  Copy,
-  Trash2,
-  CheckCircle2,
-  Clock,
-  Ban,
-  SearchX,
-  X,
-  Send,
-  AlertTriangle,
-  RefreshCw,
-  LogIn,
-} from "lucide-react";
+import { UserPlus, Search, MoreVertical, Mail, Copy, Trash2, CheckCircle2, Clock, Ban, SearchX, X, Send, RefreshCw, LogIn } from 'lucide-react';
 import { APP_LINKS } from "../utils/appLinks";
 import {
   obterEmpresaAtual,
@@ -424,7 +408,7 @@ export default function LicensesScreen({
             setIsInviteModalOpen(true);
           }}
           disabled={!effectiveEmpresaId || loading}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#294D33] hover:bg-[#1e3a27] text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2 shrink-0"
+          className="fl-depth inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-control bg-[#294D33] hover:bg-[#1e3a27] text-white text-xs sm:text-sm font-bold  transition-all cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] focus-visible:ring-offset-2 shrink-0"
           aria-haspopup="dialog"
         >
           <UserPlus size={16} aria-hidden="true" />
@@ -454,15 +438,14 @@ export default function LicensesScreen({
           className="bg-white border border-red-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-[#9B1C1C] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-xs sm:text-sm text-[#9B1C1C] font-medium">{errorMessage}</p>
+            <p className="text-xs sm:text-sm text-[#7A2E3A] font-medium">{errorMessage}</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {activeError?.isAuthError && onLogout && (
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#294D33] text-white text-xs font-bold hover:bg-[#1e3a27] transition cursor-pointer"
+                className="fl-depth inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-[#294D33] text-white text-xs font-bold hover:bg-[#1e3a27] transition cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Fazer login novamente</span>
@@ -471,7 +454,7 @@ export default function LicensesScreen({
             <button
               type="button"
               onClick={() => (onRetry ? onRetry() : fetchStandaloneData())}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-200 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-control border border-stone-200 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer shrink-0"
             >
               <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Tentar novamente</span>
@@ -679,7 +662,7 @@ export default function LicensesScreen({
 
                           <td className="py-3 px-4">
                             {status === "ATIVADA" && (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#EBF3ED] text-[#294D33] border border-[#294D33]/20">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold bg-[#EBF3ED] text-[#294D33] border border-[#294D33]/20">
                                 <span
                                   className="w-1.5 h-1.5 rounded-full bg-[#294D33]"
                                   aria-hidden="true"
@@ -688,13 +671,13 @@ export default function LicensesScreen({
                               </span>
                             )}
                             {status === "PENDENTE" && (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#F4DDE5] text-[#7A2E44] border border-[#E8A9BB]/60">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold bg-[#F4DDE5] text-[#7A2E44] border border-[#E8A9BB]/60">
                                 <Clock size={11} aria-hidden="true" />
                                 Pendente
                               </span>
                             )}
                             {status === "REVOGADA" && (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2F0] text-[#6B6562] border border-[#E4DAD5]">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold bg-[#F5F2F0] text-[#6B6562] border border-[#E4DAD5]">
                                 <Ban size={11} aria-hidden="true" />
                                 Revogada
                               </span>
@@ -772,7 +755,7 @@ export default function LicensesScreen({
                                     <button
                                       type="button"
                                       onClick={() => handleRevoke(colab)}
-                                      className="w-full px-3.5 py-2 text-[#9B1C1C] hover:bg-[#FDE8E8]/60 flex items-center gap-2 cursor-pointer font-semibold"
+                                      className="w-full px-3.5 py-2 text-[#7A2E3A] hover:bg-[#FBF0F0]/60 flex items-center gap-2 cursor-pointer font-semibold"
                                     >
                                       <Trash2 size={14} />
                                       <span>Revogar</span>
@@ -809,7 +792,7 @@ export default function LicensesScreen({
               <button
                 type="button"
                 onClick={() => setIsInviteModalOpen(false)}
-                className="absolute top-5 right-5 p-1.5 rounded-full text-stone-400 hover:text-stone-700"
+                className="absolute top-5 right-5 p-1.5 rounded-control text-stone-400 hover:text-stone-700"
                 aria-label="Fechar"
               >
                 <X size={16} />
@@ -828,7 +811,7 @@ export default function LicensesScreen({
               {inviteError && (
                 <div
                   role="alert"
-                  className="mb-3 p-2.5 rounded-xl bg-[#FDE8E8] text-xs text-[#9B1C1C] font-semibold"
+                  className="mb-3 p-2.5 rounded-xl bg-[#FBF0F0] text-xs text-[#7A2E3A] font-semibold"
                 >
                   {inviteError}
                 </div>
@@ -902,14 +885,14 @@ export default function LicensesScreen({
                   <button
                     type="button"
                     onClick={() => setIsInviteModalOpen(false)}
-                    className="px-4 py-2 rounded-full border border-stone-200 text-stone-600 font-bold text-xs hover:bg-stone-50 cursor-pointer"
+                    className="px-4 py-2 rounded-control border border-stone-200 text-stone-600 font-bold text-xs hover:bg-stone-50 cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmittingInvite}
-                    className="px-5 py-2 rounded-full bg-[#294D33] hover:bg-[#1e3c27] text-white font-bold text-xs transition shadow-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    className="fl-depth px-5 py-2 rounded-control bg-[#294D33] hover:bg-[#1e3c27] text-white font-bold text-xs transition  flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                   >
                     <Send size={13} aria-hidden="true" />
                     <span>{isSubmittingInvite ? "Enviando..." : "Disparar Convite"}</span>

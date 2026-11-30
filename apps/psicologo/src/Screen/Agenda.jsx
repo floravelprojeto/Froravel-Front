@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { Plus, ChevronLeft, ChevronRight, Video, Calendar, Clock, X, Trash2, CheckCircle2, Users, Sparkles, Repeat } from 'lucide-react';
+import { Plus, ChevronLeft, ChevronRight, Video, Calendar, Clock, X, Trash2, CheckCircle2 } from 'lucide-react';
 import { usePsiAccessibility } from '../Components/Accessibility/PsiAccessibilityContext';
 
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -58,7 +58,7 @@ function SessaoChip({ sessao, compacta = false, onClick }) {
       <button
         type="button"
         onClick={() => onClick && onClick(sessao)}
-        className={`w-full text-left truncate rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-pointer transition ${estilo}`}
+        className={`w-full text-left truncate rounded-control px-2 py-0.5 text-[10px] font-semibold cursor-pointer transition ${estilo}`}
       >
         {sessao.hora} {sessao.titulo}
       </button>
@@ -338,9 +338,8 @@ export default function Agenda() {
               setTipoNovo('disponibilidade');
               handleOpenAddForDate(toKey(new Date()));
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#294D33] bg-white px-5 py-3 text-[13.5px] font-bold text-[#294D33] shadow-2xs hover:bg-[#EBF3ED] transition-colors cursor-pointer active:scale-95"
+            className="fl-btn fl-btn--secondary"
           >
-            <Clock className="w-4 h-4" />
             Liberar Horário Pontual
           </button>
 
@@ -350,23 +349,22 @@ export default function Agenda() {
               setTipoNovo('grupo');
               handleOpenAddForDate(toKey(new Date()));
             }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#294D33] px-6 py-3 text-[13.5px] font-bold text-white shadow-sm hover:bg-[#1F3A27] transition-colors cursor-pointer active:scale-95"
+            className="fl-btn fl-btn--primary"
           >
-            <Plus className="w-4 h-4" />
             Criar Roda de Conversa
           </button>
         </div>
       </header>
 
       {/* PAINEL FLEXÍVEL: DISPONIBILIDADE DA PSICÓLOGA */}
-      <section className="mt-6 rounded-3xl border border-[#EFE9EB] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="fl-surface mt-6 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-100">
           <h2 className="font-fraunces text-2xl sm:text-[26px] font-normal text-[#1F3A27]">
             Meus Dias e Horários
           </h2>
 
           <div className="flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center gap-1 rounded-full bg-[#FCF7F9] border border-stone-200 p-1">
+            <div className="fl-segmented" role="group" aria-label="Duração padrão da sessão">
               {['30', '50', '90'].map((min) => (
                 <button
                   key={min}
@@ -375,11 +373,8 @@ export default function Agenda() {
                     setDuracaoPadrao(min);
                     showToast(`Duração padrão definida para ${min} minutos.`);
                   }}
-                  className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition cursor-pointer ${
-                    duracaoPadrao === min
-                      ? 'bg-[#294D33] text-white'
-                      : 'text-stone-700 hover:text-[#1F3A27]'
-                  }`}
+                  aria-pressed={duracaoPadrao === min}
+                  className="min-h-[38px] px-4 text-sm tabular-nums cursor-pointer"
                 >
                   {min} min
                 </button>
@@ -398,7 +393,7 @@ export default function Agenda() {
                       : 'Recorrência semanal pausada.'
                   );
                 }}
-                className="w-4 h-4 accent-[#294D33] rounded cursor-pointer"
+                className="w-[18px] h-[18px] accent-[#294D33] rounded cursor-pointer"
               />
               <span>Repetir toda semana</span>
             </label>
@@ -422,10 +417,11 @@ export default function Agenda() {
                       toggleDiaDisponivel(diaNome);
                       showToast(`Disponibilidade de ${diaNome} atualizada!`);
                     }}
-                    className={`px-4 py-2.5 rounded-full text-sm sm:text-base font-semibold border transition cursor-pointer ${
+                    aria-pressed={ativo}
+                    className={`min-w-[58px] min-h-[46px] px-3.5 rounded-control text-[15px] font-semibold border cursor-pointer ${
                       ativo
-                        ? 'bg-[#294D33] text-white border-[#294D33]'
-                        : 'bg-[#FCF7F9] text-stone-700 border-stone-200 hover:bg-stone-100'
+                        ? 'bg-[#294D33] text-[#FBF7F2] border-[#294D33] shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_4px_10px_-6px_rgba(31,58,39,.55)]'
+                        : 'bg-[#FFFDFC] text-[#3A3537] border-[#DCD2CD] hover:border-[#294D33]/40 hover:text-[#1F3A27]'
                     }`}
                   >
                     {diaNome.slice(0, 3)}
@@ -448,7 +444,7 @@ export default function Agenda() {
                     setHorariosDisponiveis([]);
                     showToast('Todos os horários foram removidos.');
                   }}
-                  className="text-sm font-semibold text-stone-500 hover:text-[#9B1C1C] transition cursor-pointer"
+                  className="text-sm font-semibold text-stone-500 hover:text-[#7A2E3A] transition cursor-pointer"
                 >
                   Limpar todos
                 </button>
@@ -461,13 +457,12 @@ export default function Agenda() {
                 type="time"
                 value={novoHorarioCustom}
                 onChange={(e) => setNovoHorarioCustom(e.target.value)}
-                className="bg-[#FCF7F9] rounded-xl border border-stone-200 px-4 py-2.5 text-base font-bold text-[#1F3A27] outline-none tabular-nums focus:border-[#294D33]"
+                className="fl-input w-auto min-w-[8.5rem] font-semibold text-[#1F3A27] tabular-nums"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-full bg-[#294D33] px-5 py-2.5 text-sm sm:text-base font-bold text-white hover:bg-[#1F3A27] transition cursor-pointer shadow-2xs"
+                className="fl-btn fl-btn--primary min-h-[48px]"
               >
-                <Plus className="w-4 h-4" />
                 Adicionar horário
               </button>
             </form>
@@ -477,7 +472,7 @@ export default function Agenda() {
                 {horariosDisponiveis.map((h) => (
                   <div
                     key={h}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#EBF3ED] border border-[#294D33]/20 px-4 py-2.5 text-base font-bold text-[#1F3A27] tabular-nums"
+                    className="fl-rise inline-flex items-center gap-2 rounded-control bg-[#EBF3ED] border border-[#C9DDCB] pl-4 pr-2 min-h-[46px] text-base font-semibold text-[#1F3A27] tabular-nums"
                   >
                     <span>{h}</span>
                     <button
@@ -488,7 +483,7 @@ export default function Agenda() {
                       }}
                       title={`Remover ${h}`}
                       aria-label={`Remover horário ${h}`}
-                      className="text-[#516B55] hover:text-[#9B1C1C] transition cursor-pointer p-0.5"
+                      className="text-[#516B55] hover:text-red-700 hover:bg-white/70 rounded-[6px] cursor-pointer p-1.5"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -507,16 +502,13 @@ export default function Agenda() {
       {/* Barra de controles */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         {/* Abas */}
-        <div className="inline-flex rounded-full bg-[#F1E6E1] p-1">
+        <div className="fl-segmented bg-[#F1E6E1]" role="group" aria-label="Visualização da agenda">
           {abas.map((aba) => (
             <button
               key={aba.id}
               onClick={() => setVisao(aba.id)}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                visao === aba.id
-                  ? 'bg-white text-[#2B2829] shadow-sm'
-                  : 'text-stone-500 hover:text-[#2B2829]'
-              }`}
+              aria-pressed={visao === aba.id}
+              className="min-h-[38px] px-4 text-sm cursor-pointer"
             >
               {aba.nome}
             </button>
@@ -528,7 +520,7 @@ export default function Agenda() {
           {visao !== 'proximos' && (
             <button
               onClick={() => navegar(-1)}
-              className="p-1 rounded-full text-stone-500 hover:text-[#294D33] hover:bg-stone-100 transition cursor-pointer"
+              className="p-2 rounded-control text-[#5A5254] hover:text-[#294D33] hover:bg-[#F1E6E1] cursor-pointer"
               aria-label="Anterior"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -540,7 +532,7 @@ export default function Agenda() {
           {visao !== 'proximos' && (
             <button
               onClick={() => navegar(1)}
-              className="p-1 rounded-full text-stone-500 hover:text-[#294D33] hover:bg-stone-100 transition cursor-pointer"
+              className="p-2 rounded-control text-[#5A5254] hover:text-[#294D33] hover:bg-[#F1E6E1] cursor-pointer"
               aria-label="Próximo"
             >
               <ChevronRight className="w-5 h-5" />
@@ -549,7 +541,7 @@ export default function Agenda() {
 
           <button
             onClick={() => setCursor(new Date())}
-            className="rounded-full border border-[#E4DAD5] bg-white px-4 py-1.5 text-xs font-semibold text-[#2B2829] hover:bg-[#FCF7F9] transition cursor-pointer"
+            className="fl-btn fl-btn--secondary fl-btn--sm"
           >
             Hoje
           </button>
@@ -575,7 +567,7 @@ export default function Agenda() {
                     </span>
                     <button
                       onClick={() => handleOpenAddForDate(key)}
-                      className="p-1 rounded-full text-stone-400 hover:text-[#294D33] hover:bg-white transition cursor-pointer"
+                      className="p-1 rounded-control text-stone-400 hover:text-[#294D33] hover:bg-white transition cursor-pointer"
                       title={`Adicionar sessão em ${key}`}
                       aria-label={`Adicionar sessão em ${key}`}
                     >
@@ -684,7 +676,7 @@ export default function Agenda() {
 
                     <div className="flex items-center gap-2">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                        className={`rounded-md px-3 py-1 text-xs font-semibold ${
                           s.tipo === 'grupo'
                             ? 'bg-[#EBF3ED] text-[#294D33]'
                             : 'bg-[#F4DDE5] text-[#294D33]'
@@ -694,14 +686,14 @@ export default function Agenda() {
                       </span>
                       <button
                         onClick={() => navigate('/sala')}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#294D33] px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-[#1F3A27] transition cursor-pointer"
+                        className="fl-depth inline-flex items-center gap-1.5 rounded-control bg-[#294D33] px-3.5 py-1.5 text-xs font-semibold text-white  hover:bg-[#1F3A27] transition cursor-pointer"
                       >
                         <Video className="w-3.5 h-3.5" />
                         Sala
                       </button>
                       <button
                         onClick={() => setSelectedSessao(s)}
-                        className="rounded-full border border-stone-200 px-3 py-1.5 text-xs font-medium text-stone-600 hover:bg-stone-50 transition cursor-pointer"
+                        className="rounded-control border border-stone-200 px-3 py-1.5 text-xs font-medium text-stone-600 hover:bg-stone-50 transition cursor-pointer"
                       >
                         Detalhes
                       </button>
@@ -726,7 +718,7 @@ export default function Agenda() {
           >
             <div className="flex items-center justify-between pb-4 border-b border-stone-100">
               <span
-                className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md ${
                   selectedSessao.tipo === 'grupo'
                     ? 'bg-[#EBF3ED] text-[#294D33]'
                     : 'bg-[#F4DDE5] text-[#294D33]'
@@ -736,7 +728,7 @@ export default function Agenda() {
               </span>
               <button
                 onClick={() => setSelectedSessao(null)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                className="p-1 rounded-control text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -769,7 +761,7 @@ export default function Agenda() {
                   setSelectedSessao(null);
                   navigate('/sala');
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#294D33] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#1F3A27] transition cursor-pointer"
+                className="fl-depth w-full inline-flex items-center justify-center gap-2 rounded-control bg-[#294D33] px-5 py-3 text-sm font-bold text-white  hover:bg-[#1F3A27] transition cursor-pointer"
               >
                 <Video className="w-4 h-4" />
                 Acessar Sala Virtual
@@ -777,14 +769,14 @@ export default function Agenda() {
               <div className="flex gap-2">
                 <button
                   onClick={() => handleDeleteSession(selectedSessao.id)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border border-red-200 text-red-600 px-4 py-2.5 text-xs font-semibold hover:bg-red-50 transition cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-control border border-red-200 text-red-600 px-4 py-2.5 text-xs font-semibold hover:bg-red-50 transition cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Cancelar Sessão
                 </button>
                 <button
                   onClick={() => setSelectedSessao(null)}
-                  className="flex-1 rounded-full border border-stone-200 text-stone-600 px-4 py-2.5 text-xs font-semibold hover:bg-stone-50 transition cursor-pointer"
+                  className="flex-1 rounded-control border border-stone-200 text-stone-600 px-4 py-2.5 text-xs font-semibold hover:bg-stone-50 transition cursor-pointer"
                 >
                   Fechar
                 </button>
@@ -811,7 +803,7 @@ export default function Agenda() {
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                className="p-1 rounded-control text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -974,13 +966,13 @@ export default function Agenda() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="flex-1 py-3 rounded-full border border-stone-200 text-stone-600 font-bold text-sm hover:bg-stone-50 transition cursor-pointer"
+                  className="flex-1 py-3 rounded-control border border-stone-200 text-stone-600 font-bold text-sm hover:bg-stone-50 transition cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 rounded-full bg-[#294D33] text-white font-bold text-sm shadow-sm hover:bg-[#1F3A27] transition cursor-pointer"
+                  className="fl-depth flex-1 py-3 rounded-control bg-[#294D33] text-white font-bold text-sm  hover:bg-[#1F3A27] transition cursor-pointer"
                 >
                   {tipoNovo === 'grupo' ? 'Publicar Roda na Comunidade' : 'Liberar Horário na Agenda'}
                 </button>

@@ -1,33 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, Link } from 'react-router-dom';
-import {
-  Users,
-  Video,
-  VideoOff,
-  Mic,
-  MicOff,
-  PhoneOff,
-  MessageSquare,
-  Share2,
-  ShieldCheck,
-  ShieldAlert,
-  Send,
-  X,
-  Sparkles,
-  Heart,
-  Volume2,
-  VolumeX,
-  FileText,
-  Copy,
-  PhoneCall,
-  CheckCircle2,
-  Lock,
-  Calendar,
-  Clock,
-  ArrowLeft,
-  ChevronRight
-} from 'lucide-react';
+import { Users, Video, VideoOff, Mic, MicOff, PhoneOff, MessageSquare, Share2, Send, X, Heart, Volume2, VolumeX, FileText, Copy, PhoneCall, CheckCircle2, Calendar, Clock, ArrowLeft, ChevronRight } from 'lucide-react';
 import {
   conectarEventosSala,
   entrarSala,
@@ -566,7 +540,7 @@ export default function SalaAcolhimento() {
               <button
                 type="button"
                 onClick={() => setSomEntradaAtivo((v) => !v)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold border transition cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-control px-4 py-2.5 text-sm font-bold border transition cursor-pointer ${
                   somEntradaAtivo
                     ? 'bg-white border-[#294D33]/30 text-[#294D33]'
                     : 'bg-stone-100 border-stone-200 text-stone-500'
@@ -582,9 +556,8 @@ export default function SalaAcolhimento() {
                   setSalvaguardaAba('menor');
                   setSalvaguardaOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-300 px-5 py-2.5 text-sm font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-2 rounded-control bg-amber-50 border border-amber-300 px-5 py-2.5 text-sm font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer shadow-2xs"
               >
-                <ShieldAlert className="w-4 h-4" />
                 Salvaguarda Clínica (ECA / Emergência)
               </button>
             </div>
@@ -603,7 +576,7 @@ export default function SalaAcolhimento() {
               </div>
               <Link
                 to="/agenda"
-                className="rounded-full bg-[#F4DDE5] px-5 py-2.5 text-sm font-bold text-[#294D33] hover:bg-[#E8A9BB]/50 transition"
+                className="rounded-control bg-[#F4DDE5] px-5 py-2.5 text-sm font-bold text-[#294D33] hover:bg-[#E8A9BB]/50 transition"
               >
                 Gerenciar Agenda
               </Link>
@@ -630,7 +603,7 @@ export default function SalaAcolhimento() {
                           {s.titulo}
                         </h3>
                         <span
-                          className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                          className={`text-xs font-bold px-2.5 py-0.5 rounded-md ${
                             s.tipo === 'grupo'
                               ? 'bg-[#EBF3ED] text-[#294D33]'
                               : 'bg-[#F4DDE5] text-[#1F3A27]'
@@ -638,7 +611,7 @@ export default function SalaAcolhimento() {
                         >
                           {s.tipo === 'grupo' ? 'Roda em Grupo' : 'Atendimento Individual'}
                         </span>
-                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">
+                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-700">
                           {s.statusBadge}
                         </span>
                       </div>
@@ -658,7 +631,7 @@ export default function SalaAcolhimento() {
                   <button
                     type="button"
                     onClick={() => handleSelecionarSessao(s)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#294D33] px-6 py-3 text-sm sm:text-base font-bold text-white shadow-sm hover:bg-[#1F3A27] transition cursor-pointer shrink-0 active:scale-95"
+                    className="fl-depth inline-flex items-center justify-center gap-2 rounded-control bg-[#294D33] px-6 py-3 text-sm sm:text-base font-bold text-white  hover:bg-[#1F3A27] transition cursor-pointer shrink-0 active:scale-95"
                   >
                     <Video className="w-4 h-4" />
                     <span>Preparar Sala e Câmera</span>
@@ -697,7 +670,7 @@ export default function SalaAcolhimento() {
               <button
                 type="button"
                 onClick={() => setSomEntradaAtivo((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold border transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-control px-4 py-2.5 text-xs font-bold border transition cursor-pointer ${
                   somEntradaAtivo
                     ? 'bg-white border-[#294D33]/30 text-[#294D33]'
                     : 'bg-stone-100 border-stone-200 text-stone-500'
@@ -714,9 +687,8 @@ export default function SalaAcolhimento() {
                   setSalvaguardaAba('menor');
                   setSalvaguardaOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-300 px-5 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-2 rounded-control bg-amber-50 border border-amber-300 px-5 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition cursor-pointer shadow-2xs"
               >
-                <ShieldAlert className="w-4 h-4" />
                 Salvaguarda Clínica (ECA / Emergência)
               </button>
             </div>
@@ -726,14 +698,13 @@ export default function SalaAcolhimento() {
             {/* Card Principal de Entrada */}
             <div className="lg:col-span-2 rounded-3xl border border-[#EFE9EB] bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex items-center gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3ED] px-3 py-1 text-xs font-bold text-[#294D33]">
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#EBF3ED] px-3 py-1 text-xs font-bold text-[#294D33]">
                   <Users className="h-3.5 w-3.5" />
                   {sessaoAtiva.tipo === 'grupo'
                     ? `Roda em Grupo · ${participantes.length}/${sessaoAtiva.vagas} mães`
                     : 'Escuta Individual 1:1'}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCF7F9] border border-[#E8A9BB]/40 px-3 py-1 text-xs font-semibold text-[#1F3A27]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#294D33]" />
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FCF7F9] border border-[#E8A9BB]/40 px-3 py-1 text-xs font-semibold text-[#1F3A27]">
                   Sigilo Ético Garantido
                 </span>
               </div>
@@ -765,7 +736,7 @@ export default function SalaAcolhimento() {
                 <div className="absolute bottom-4 flex items-center gap-3 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full">
                   <button
                     onClick={() => setMicLigado((v) => !v)}
-                    className={`p-2.5 rounded-full transition cursor-pointer ${
+                    className={`p-2.5 rounded-control transition cursor-pointer ${
                       micLigado ? 'bg-white/20 text-white hover:bg-white/30' : 'bg-red-500 text-white hover:bg-red-600'
                     }`}
                     title={micLigado ? 'Silenciar microfone' : 'Ativar microfone'}
@@ -774,7 +745,7 @@ export default function SalaAcolhimento() {
                   </button>
                   <button
                     onClick={() => setCamLigada((v) => !v)}
-                    className={`p-2.5 rounded-full transition cursor-pointer ${
+                    className={`p-2.5 rounded-control transition cursor-pointer ${
                       camLigada ? 'bg-white/20 text-white hover:bg-white/30' : 'bg-red-500 text-white hover:bg-red-600'
                     }`}
                     title={camLigada ? 'Desligar vídeo' : 'Ligar vídeo'}
@@ -788,7 +759,7 @@ export default function SalaAcolhimento() {
               <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
                 <button
                   onClick={() => setEmChamada(true)}
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#294D33] px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#1F3A27] transition cursor-pointer active:scale-95"
+                  className="fl-depth w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-control bg-[#294D33] px-6 py-3.5 text-sm font-bold text-white  hover:bg-[#1F3A27] transition cursor-pointer active:scale-95"
                 >
                   <Video className="w-4 h-4" />
                   Iniciar Atendimento Agora
@@ -796,7 +767,7 @@ export default function SalaAcolhimento() {
                 <button
                   type="button"
                   onClick={() => setSessaoSelecionada(null)}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-stone-200 text-stone-700 text-sm font-bold hover:bg-stone-50 transition text-center cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-control border border-stone-200 text-stone-700 text-sm font-bold hover:bg-stone-50 transition text-center cursor-pointer"
                 >
                   Trocar Sessão
                 </button>
@@ -820,7 +791,7 @@ export default function SalaAcolhimento() {
                         participantes[participantes.length - 1]?.nome || 'Larissa Oliveira'
                       )
                     }
-                    className="text-[11px] font-bold text-[#294D33] bg-[#EBF3ED] hover:bg-[#DCE9DF] px-2.5 py-1 rounded-full transition cursor-pointer"
+                    className="text-[11px] font-bold text-[#294D33] bg-[#EBF3ED] hover:bg-[#DCE9DF] px-2.5 py-1 rounded-control transition cursor-pointer"
                     title="Testar aviso sonoro rápido e visual de entrada na sala"
                   >
                     Testar Chegada
@@ -833,7 +804,7 @@ export default function SalaAcolhimento() {
                         <p className="text-sm font-bold text-[#2B2829]">{p.nome}</p>
                         <p className="text-xs text-stone-500">{p.bebe}</p>
                       </div>
-                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${
                         p.status === 'Conectada' ? 'bg-[#EBF3ED] text-[#294D33]' : 'bg-stone-100 text-stone-500'
                       }`}>
                         {p.status}
@@ -844,7 +815,6 @@ export default function SalaAcolhimento() {
 
                 {entradaBanner && (
                   <div className="mt-4 p-3 rounded-2xl bg-[#294D33] text-white text-xs font-semibold flex items-center gap-2 animate-fadeIn">
-                    <Sparkles className="w-4 h-4 text-[#E8A9BB] shrink-0" />
                     <span>{entradaBanner}</span>
                   </div>
                 )}
@@ -869,7 +839,6 @@ export default function SalaAcolhimento() {
           {/* Aviso visual rápido de entrada de mãe na sala */}
           {entradaBanner && (
             <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[100000] flex items-center gap-2.5 rounded-full bg-[#294D33] border border-[#E8A9BB]/50 px-5 py-2.5 text-xs font-bold text-white shadow-2xl animate-fadeIn">
-              <Sparkles className="w-4 h-4 text-[#E8A9BB]" />
               <span>{entradaBanner}</span>
             </div>
           )}
@@ -897,7 +866,7 @@ export default function SalaAcolhimento() {
               <button
                 type="button"
                 onClick={copiarLinkSala}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-control px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   copiadoLink
                     ? 'bg-emerald-600 text-white'
                     : 'bg-white/10 text-stone-200 hover:bg-white/20 border border-white/10'
@@ -914,17 +883,16 @@ export default function SalaAcolhimento() {
                   setSalvaguardaAba('menor');
                   setSalvaguardaOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 px-3.5 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-500/30 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-control bg-amber-500/20 border border-amber-400/50 px-3.5 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-500/30 transition cursor-pointer"
                 title="Sinalizar Menor de Idade (ECA Art. 17) ou Protocolo de Emergência"
               >
-                <ShieldAlert className="w-3.5 h-3.5" />
                 <span className="hidden md:inline">Salvaguarda Clínica</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setSomEntradaAtivo((v) => !v)}
-                className={`p-2 rounded-full transition cursor-pointer ${
+                className={`p-2 rounded-control transition cursor-pointer ${
                   somEntradaAtivo ? 'bg-white/10 text-emerald-300 hover:bg-white/20' : 'bg-white/5 text-stone-500'
                 }`}
                 title={somEntradaAtivo ? 'Som de chegada ativo' : 'Som de chegada silenciado'}
@@ -934,7 +902,7 @@ export default function SalaAcolhimento() {
 
               <button
                 onClick={() => setChatAberto((v) => !v)}
-                className={`p-2.5 rounded-full transition cursor-pointer ${
+                className={`p-2.5 rounded-control transition cursor-pointer ${
                   chatAberto ? 'bg-[#294D33] text-white' : 'bg-white/10 text-stone-300 hover:bg-white/20'
                 }`}
                 title="Abrir/Fechar Painel Lateral"
@@ -943,7 +911,7 @@ export default function SalaAcolhimento() {
               </button>
               <button
                 onClick={() => setConfirmarSaida(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 transition cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2 rounded-control bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 transition cursor-pointer shadow-sm"
               >
                 <PhoneOff className="w-4 h-4" />
                 <span className="hidden sm:inline">Encerrar Sessão</span>
@@ -973,7 +941,7 @@ export default function SalaAcolhimento() {
                           HS
                         </div>
                         <p className="mt-3 text-sm font-semibold">Dra. Helena Souza (Você)</p>
-                        <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#294D33] text-white mt-1">
+                        <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-[#294D33] text-white mt-1">
                           Terapeuta Perinatal
                         </span>
                       </>
@@ -1076,7 +1044,7 @@ export default function SalaAcolhimento() {
                   </div>
                   <button
                     onClick={() => setChatAberto(false)}
-                    className="p-1.5 rounded-full text-stone-400 hover:text-white transition cursor-pointer"
+                    className="p-1.5 rounded-control text-stone-400 hover:text-white transition cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1127,8 +1095,7 @@ export default function SalaAcolhimento() {
                   </>
                 ) : (
                   <div className="flex-1 flex flex-col p-4 space-y-3">
-                    <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/30 text-[11px] text-amber-100 leading-relaxed flex items-start gap-2">
-                      <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+                    <div role="note" className="fl-notice fl-notice--attention">
                       <span>
                         <strong>Zero Prontuário (CFP):</strong> Estas anotações existem apenas nesta tela e são apagadas ao encerrar. Copie para seu arquivo clínico local antes de sair.
                       </span>
@@ -1146,7 +1113,7 @@ export default function SalaAcolhimento() {
                         type="button"
                         onClick={handleCopiarNotas}
                         disabled={!notasEfemeras.trim()}
-                        className="flex-1 py-2.5 rounded-xl bg-[#294D33] hover:bg-[#1F3A27] disabled:opacity-40 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                        className="fl-depth flex-1 py-2.5 rounded-xl bg-[#294D33] hover:bg-[#1F3A27] disabled:opacity-40 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                       >
                         <Copy className="w-3.5 h-3.5" />
                         {notasCopiadas ? 'Copiado!' : 'Copiar Notas'}
@@ -1169,7 +1136,7 @@ export default function SalaAcolhimento() {
           <footer className="h-20 bg-black/60 backdrop-blur-md border-t border-white/10 flex items-center justify-center gap-4 px-6 shrink-0">
             <button
               onClick={() => setMicLigado((v) => !v)}
-              className={`p-3.5 rounded-full transition cursor-pointer shadow-md ${
+              className={`p-3.5 rounded-control transition cursor-pointer shadow-md ${
                 micLigado ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white hover:bg-red-600'
               }`}
               title={micLigado ? 'Mutar Microfone' : 'Ativar Microfone'}
@@ -1179,7 +1146,7 @@ export default function SalaAcolhimento() {
 
             <button
               onClick={() => setCamLigada((v) => !v)}
-              className={`p-3.5 rounded-full transition cursor-pointer shadow-md ${
+              className={`p-3.5 rounded-control transition cursor-pointer shadow-md ${
                 camLigada ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white hover:bg-red-600'
               }`}
               title={camLigada ? 'Desligar Câmera' : 'Ligar Câmera'}
@@ -1189,7 +1156,7 @@ export default function SalaAcolhimento() {
 
             <button
               onClick={() => setTelaCompartilhada((v) => !v)}
-              className={`p-3.5 rounded-full transition cursor-pointer shadow-md ${
+              className={`p-3.5 rounded-control transition cursor-pointer shadow-md ${
                 telaCompartilhada ? 'bg-[#294D33] text-white' : 'bg-white/15 text-white hover:bg-white/25'
               }`}
               title="Compartilhar Tela"
@@ -1199,7 +1166,7 @@ export default function SalaAcolhimento() {
 
             <button
               onClick={() => setChatAberto((v) => !v)}
-              className={`p-3.5 rounded-full transition cursor-pointer shadow-md ${
+              className={`p-3.5 rounded-control transition cursor-pointer shadow-md ${
                 chatAberto ? 'bg-[#294D33] text-white' : 'bg-white/15 text-white hover:bg-white/25'
               }`}
               title="Chat da Sala"
@@ -1209,7 +1176,7 @@ export default function SalaAcolhimento() {
 
             <button
               onClick={() => setConfirmarSaida(true)}
-              className="p-3.5 rounded-full bg-red-600 text-white hover:bg-red-700 transition cursor-pointer shadow-md"
+              className="p-3.5 rounded-control bg-red-600 text-white hover:bg-red-700 transition cursor-pointer shadow-md"
               title="Encerrar Sessão"
             >
               <PhoneOff className="w-5 h-5" />
@@ -1238,13 +1205,13 @@ export default function SalaAcolhimento() {
                 <div className="mt-6 flex gap-3">
                   <button
                     onClick={() => setConfirmarSaida(false)}
-                    className="flex-1 py-3 rounded-full border border-stone-200 text-stone-700 font-bold text-xs hover:bg-stone-50 transition cursor-pointer"
+                    className="flex-1 py-3 rounded-control border border-stone-200 text-stone-700 font-bold text-xs hover:bg-stone-50 transition cursor-pointer"
                   >
                     Continuar na Sala
                   </button>
                   <button
                     onClick={handleEncerrarSessao}
-                    className="flex-1 py-3 rounded-full bg-red-600 text-white font-bold text-xs hover:bg-red-700 transition shadow-sm cursor-pointer"
+                    className="flex-1 py-3 rounded-control bg-red-600 text-white font-bold text-xs hover:bg-red-700 transition shadow-sm cursor-pointer"
                   >
                     Sim, Encerrar
                   </button>
@@ -1268,9 +1235,6 @@ export default function SalaAcolhimento() {
           >
             <div className="flex items-start justify-between pb-4 border-b border-stone-100">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-                  <ShieldAlert className="w-5 h-5" />
-                </div>
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
                     Proteção Ética & Legal
@@ -1282,7 +1246,7 @@ export default function SalaAcolhimento() {
               </div>
               <button
                 onClick={() => setSalvaguardaOpen(false)}
-                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+                className="p-1.5 rounded-control text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1329,8 +1293,7 @@ export default function SalaAcolhimento() {
                 </div>
               ) : (
                 <form onSubmit={handleEnviarSalvaguardaMenor} className="mt-5 space-y-4">
-                  <div className="p-3.5 rounded-2xl bg-[#EBF3ED] border border-[#294D33]/20 text-xs text-[#1F3A27] leading-relaxed flex items-start gap-2.5">
-                    <Lock className="w-4 h-4 shrink-0 mt-0.5 text-[#294D33]" />
+                  <div role="note" className="fl-notice fl-notice--privacy">
                     <span>
                       <strong>Se identificou uma mãe adolescente em vídeo que burlou a data de nascimento:</strong> não a desconecte bruscamente. Sinalize aqui para o sistema solicitar a autorização legal ao responsável preservando o sigilo clínico.
                     </span>
@@ -1384,13 +1347,13 @@ export default function SalaAcolhimento() {
                     <button
                       type="button"
                       onClick={() => setSalvaguardaOpen(false)}
-                      className="flex-1 py-2.5 rounded-full border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-50 transition cursor-pointer"
+                      className="flex-1 py-2.5 rounded-control border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-50 transition cursor-pointer"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="flex-1 py-2.5 rounded-full bg-[#294D33] text-white text-xs font-bold hover:bg-[#1F3A27] transition shadow-sm cursor-pointer"
+                      className="fl-depth flex-1 py-2.5 rounded-control bg-[#294D33] text-white text-xs font-bold hover:bg-[#1F3A27] transition  cursor-pointer"
                     >
                       Ativar Fluxo Responsável (ECA)
                     </button>
@@ -1434,9 +1397,6 @@ export default function SalaAcolhimento() {
                     href="tel:100"
                     className="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-stone-200 hover:border-amber-300 transition"
                   >
-                    <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-                      <ShieldAlert className="w-4 h-4" />
-                    </div>
                     <div>
                       <p className="text-xs font-bold text-[#1F3A27]">Disque 100</p>
                       <p className="text-[11px] text-stone-500">Proteção à Adolescente / ECA</p>
@@ -1460,7 +1420,7 @@ export default function SalaAcolhimento() {
                 <button
                   type="button"
                   onClick={() => setSalvaguardaOpen(false)}
-                  className="w-full mt-2 py-2.5 rounded-full border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-50 transition cursor-pointer"
+                  className="w-full mt-2 py-2.5 rounded-control border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-50 transition cursor-pointer"
                 >
                   Fechar Protocolo
                 </button>

@@ -1,5 +1,5 @@
 // src/Screen/Dashboard/components/TopFlowerGamification.jsx
-import { Share2, Sparkles, Flower2 } from 'lucide-react';
+import { Share2, Flower2 } from 'lucide-react';
 
 export default function TopFlowerGamification({ flowersCount = 12, targetFlowers = 15, onOpenInvite }) {
   const remaining = Math.max(0, targetFlowers - flowersCount);
@@ -17,7 +17,7 @@ export default function TopFlowerGamification({ flowersCount = 12, targetFlowers
             <span className="font-fraunces font-bold text-[#294D33] text-xl sm:text-2xl leading-tight">
               {flowersCount} Flores
             </span>
-            <span className="text-[10px] font-extrabold text-[#294D33] uppercase tracking-wider bg-[#EBF3ED] px-2 py-0.5 rounded-full border border-[#294D33]/15">
+            <span className="text-[10px] font-extrabold text-[#294D33] uppercase tracking-wider bg-[#EBF3ED] px-2 py-0.5 rounded-md border border-[#294D33]/15">
               Solidárias
             </span>
           </div>
@@ -42,7 +42,7 @@ export default function TopFlowerGamification({ flowersCount = 12, targetFlowers
         <button
           type="button"
           onClick={onOpenInvite}
-          className="group/btn bg-[#294D33] hover:bg-[#1e3b26] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl transition-all shadow-xs hover:shadow-md hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
+          className="fl-depth group/btn bg-[#294D33] hover:bg-[#1e3b26] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl transition-all   hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
         >
           <Share2 size={15} className="transition-transform duration-300 group-hover/btn:rotate-12" />
           <span>Indicar Mãe</span>

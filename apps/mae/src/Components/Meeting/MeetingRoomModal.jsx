@@ -1,10 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { 
-  Video, VideoOff, Mic, MicOff, PhoneOff, MessageSquare, Hand, 
-  ShieldAlert, Users, Heart, Send, Star, CheckCircle, Sparkles, X, 
-  Lock, Volume2, Subtitles, LayoutGrid, Maximize2, Smile, MoreVertical, Pin, Share2
-} from 'lucide-react';
+import { Video, VideoOff, Mic, MicOff, PhoneOff, MessageSquare, Hand, ShieldAlert, Users, Heart, Send, Star, CheckCircle, X, Volume2, Subtitles, LayoutGrid, Pin, Share2 } from 'lucide-react';
 import DenunciaModal from '../Safety/DenunciaModal';
 import { registrarContatosEncontro } from '../../utils/contatosSeguranca';
 import {
@@ -584,7 +580,7 @@ export default function MeetingRoomModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-full border border-stone-200 text-xs font-bold text-stone-600 hover:bg-stone-100 transition cursor-pointer"
+                className="px-4 py-2 rounded-control border border-stone-200 text-xs font-bold text-stone-600 hover:bg-stone-100 transition cursor-pointer"
               >
                 ← Voltar ao painel
               </button>
@@ -667,7 +663,7 @@ export default function MeetingRoomModal({
             {/* Coluna Direita: Detalhes da Sala Host + Expectativa + Botão Participar */}
             <div className="lg:col-span-5 bg-white p-7 sm:p-8 rounded-3xl border border-stone-200/90 shadow-sm flex flex-col justify-between">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3ED] text-[#294D33] text-xs font-bold mb-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#EBF3ED] text-[#294D33] text-xs font-bold mb-3">
                   <span className="w-2 h-2 rounded-full bg-[#294D33] animate-ping" />
                   Canal Host Ativo
                 </span>
@@ -710,13 +706,13 @@ export default function MeetingRoomModal({
                 <button
                   type="button"
                   onClick={() => setStage('in_call')}
-                  className="w-full py-4 px-8 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-white font-bold text-base shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer active:scale-98"
+                  className="fl-depth w-full py-4 px-8 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-white font-bold text-base  transition flex items-center justify-center gap-2.5 cursor-pointer active:scale-98"
                 >
                   <Video size={20} />
                   <span>Participar agora</span>
                 </button>
                 <p className="text-[11px] text-center text-stone-400 flex items-center justify-center gap-1">
-                  <Lock size={11} /> Reunião interna protegida • Sem links externos
+                  Reunião interna protegida • Sem links externos
                 </p>
               </div>
             </div>
@@ -804,7 +800,6 @@ export default function MeetingRoomModal({
                 className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-red-950/90 hover:bg-red-900 border border-red-700/60 text-red-200 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shrink-0 whitespace-nowrap"
                 title="Denunciar ofensa ou xingamento na chamada"
               >
-                <ShieldAlert size={14} className="text-red-400 shrink-0" />
                 <span className="hidden sm:inline">Denunciar Conduta</span>
                 <span className="sm:hidden">Denunciar</span>
               </button>
@@ -817,7 +812,7 @@ export default function MeetingRoomModal({
             {/* REAÇÕES FLUTUANTES */}
             <div className="absolute bottom-6 left-8 z-40 pointer-events-none flex flex-col-reverse gap-2">
               {floatingReactions.map((r) => (
-                <div key={r.id} className="text-4xl animate-bounce drop-shadow-lg">
+                <div key={r.id} className="text-4xl fl-rise drop-shadow-lg">
                   {r.emoji}
                 </div>
               ))}
@@ -865,12 +860,12 @@ export default function MeetingRoomModal({
                     {/* Badge Superior Esquerdo: Host / Falando */}
                     <div className="absolute top-4 left-4 flex items-center gap-2">
                       {pinnedParticipant.isHost && (
-                        <span className="px-3 py-1 rounded-full bg-[#294D33] text-white text-xs font-bold shadow-md">
+                        <span className="px-3 py-1 rounded-md bg-[#294D33] text-white text-xs font-bold shadow-md">
                           Anfitriã da Roda (Host)
                         </span>
                       )}
                       {pinnedParticipant.isSpeaking && (
-                        <span className="px-3 py-1 rounded-full bg-black/70 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
+                        <span className="px-3 py-1 rounded-md bg-black/70 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
                           <Volume2 size={14} className="animate-pulse" />
                           <span>Falando agora</span>
                         </span>
@@ -882,7 +877,7 @@ export default function MeetingRoomModal({
                       <button
                         type="button"
                         onClick={() => handleReportUser(pinnedParticipant.name)}
-                        className="absolute top-4 right-4 p-2 rounded-full bg-black/60 hover:bg-red-700 text-stone-300 hover:text-white transition cursor-pointer"
+                        className="absolute top-4 right-4 p-2 rounded-control bg-black/60 hover:bg-red-700 text-stone-300 hover:text-white transition cursor-pointer"
                         title={`Denunciar ${pinnedParticipant.shortName}`}
                       >
                         <ShieldAlert size={16} />
@@ -993,7 +988,7 @@ export default function MeetingRoomModal({
                           onClick={() => handleReportUser(p.name)}
                           className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 hover:bg-red-600 text-xs text-stone-200 hover:text-white flex items-center gap-1 opacity-0 group-hover:opacity-100 transition cursor-pointer"
                         >
-                          <ShieldAlert size={13} /> Denunciar
+                          Denunciar
                         </button>
                       )}
 
@@ -1074,7 +1069,7 @@ export default function MeetingRoomModal({
                         value={newMsg}
                         onChange={(e) => setNewMsg(e.target.value)}
                         placeholder="Enviar mensagem para todas..."
-                        className="flex-1 px-3.5 py-2.5 text-xs rounded-full bg-stone-100 border border-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#294D33]"
+                        className="flex-1 px-3.5 py-2.5 text-xs rounded-control bg-stone-100 border border-stone-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#294D33]"
                       />
                       <button
                         type="submit"
@@ -1187,7 +1182,7 @@ export default function MeetingRoomModal({
               <button
                 type="button"
                 onClick={() => setConfirmingExit(true)}
-                className="px-6 h-11 rounded-full bg-[#ea4335] hover:bg-red-600 text-white font-bold text-sm flex items-center gap-2 transition shadow-md cursor-pointer ml-2"
+                className="px-6 h-11 rounded-control bg-[#ea4335] hover:bg-red-600 text-white font-bold text-sm flex items-center gap-2 transition shadow-md cursor-pointer ml-2"
                 title="Sair da reunião"
               >
                 <PhoneOff size={18} />
@@ -1200,7 +1195,7 @@ export default function MeetingRoomModal({
               <button
                 type="button"
                 onClick={() => setSidePanel(sidePanel === 'people' ? null : 'people')}
-                className={`p-2.5 rounded-full transition cursor-pointer relative ${
+                className={`p-2.5 rounded-control transition cursor-pointer relative ${
                   sidePanel === 'people' ? 'bg-[#8ab4f8] text-stone-950' : 'text-stone-300 hover:bg-[#3c4043]'
                 }`}
                 title="Participantes"
@@ -1211,7 +1206,7 @@ export default function MeetingRoomModal({
               <button
                 type="button"
                 onClick={() => setSidePanel(sidePanel === 'chat' ? null : 'chat')}
-                className={`p-2.5 rounded-full transition cursor-pointer ${
+                className={`p-2.5 rounded-control transition cursor-pointer ${
                   sidePanel === 'chat' ? 'bg-[#8ab4f8] text-stone-950' : 'text-stone-300 hover:bg-[#3c4043]'
                 }`}
                 title="Chat da reunião"
@@ -1236,7 +1231,7 @@ export default function MeetingRoomModal({
                   <button
                     type="button"
                     onClick={() => setConfirmingExit(false)}
-                    className="flex-1 py-2.5 px-4 rounded-full border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                    className="flex-1 py-2.5 px-4 rounded-control border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
                   >
                     Continuar na sala
                   </button>
@@ -1247,7 +1242,7 @@ export default function MeetingRoomModal({
                       setShowFeedbackForm(false);
                       setStage('post_call');
                     }}
-                    className="flex-1 py-2.5 px-4 rounded-full bg-[#ea4335] hover:bg-red-600 text-white text-xs font-bold transition cursor-pointer"
+                    className="flex-1 py-2.5 px-4 rounded-control bg-[#ea4335] hover:bg-red-600 text-white text-xs font-bold transition cursor-pointer"
                   >
                     Sair da reunião
                   </button>
@@ -1280,7 +1275,7 @@ export default function MeetingRoomModal({
             ) : (
               <>
                 <div className="text-center border-b border-stone-100 pb-5 mb-6">
-                  <span className="inline-block px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-bold mb-2">
+                  <span className="inline-block px-3 py-1 rounded-md bg-stone-100 text-stone-600 text-xs font-bold mb-2">
                     Reunião finalizada
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-fraunces font-bold text-stone-900">
@@ -1292,14 +1287,14 @@ export default function MeetingRoomModal({
                     <button
                       type="button"
                       onClick={() => setStage('in_call')}
-                      className="px-5 py-2.5 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-white text-xs font-bold transition cursor-pointer shadow-xs"
+                      className="fl-depth px-5 py-2.5 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-white text-xs font-bold transition cursor-pointer "
                     >
                       Voltar para a sala
                     </button>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
+                      className="px-5 py-2.5 rounded-control border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50 transition cursor-pointer"
                     >
                       Ir direto ao painel
                     </button>
@@ -1307,7 +1302,7 @@ export default function MeetingRoomModal({
                       <button
                         type="button"
                         onClick={() => setShowFeedbackForm(true)}
-                        className="px-4 py-2.5 rounded-full text-xs font-bold text-[#294D33] hover:underline cursor-pointer"
+                        className="px-4 py-2.5 rounded-control text-xs font-bold text-[#294D33] hover:underline cursor-pointer"
                       >
                         Avaliar encontro (opcional)
                       </button>
@@ -1341,7 +1336,6 @@ export default function MeetingRoomModal({
                           className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-red-700 bg-red-50 hover:bg-red-100 transition shrink-0 cursor-pointer"
                           title={`Denunciar ${p.nome}`}
                         >
-                          <ShieldAlert size={13} />
                           <span>Denunciar</span>
                         </button>
                       </div>
@@ -1420,7 +1414,7 @@ export default function MeetingRoomModal({
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-full bg-[#294D33] text-white text-sm font-bold hover:bg-[#1f3c27] transition shadow-md cursor-pointer"
+                    className="fl-depth w-full py-3.5 rounded-control bg-[#294D33] text-white text-sm font-bold hover:bg-[#1f3c27] transition  cursor-pointer"
                   >
                     Enviar Feedback e Concluir
                   </button>

@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
-import {
-  CheckCircle2,
-  Share2,
-  Copy,
-} from 'lucide-react';
+import { Share2, Copy } from 'lucide-react';
 
 const RECOMPENSAS = [
   {
@@ -106,7 +102,7 @@ export default function LojinhaFloresScreen({
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-12 font-dmsans animate-fadeIn">
+    <div className="max-w-5xl mx-auto space-y-7 pb-12 font-dmsans">
       {/* Cabeçalho seguindo o padrão editorial de Canal de Denúncias */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
@@ -121,7 +117,7 @@ export default function LojinhaFloresScreen({
         <button
           type="button"
           onClick={onOpenInvite}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#294D33] hover:bg-[#1F3A27] text-white text-sm sm:text-base font-bold transition cursor-pointer shrink-0 self-start sm:self-auto"
+          className="fl-btn fl-btn--primary shrink-0 self-start sm:self-auto"
         >
           <Share2 size={16} />
           <span>Indicar mãe (+3 Flores)</span>
@@ -129,31 +125,28 @@ export default function LojinhaFloresScreen({
       </header>
 
       {/* Card de Saldo */}
-      <section className="bg-white rounded-xl border border-[#E4DAD5] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <section className="rounded-[18px] bg-[#F5ECE3] border border-[#EADBCB] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-center gap-5">
-          <div className="w-20 h-20 rounded-full bg-white border border-[#E4DAD5] overflow-hidden flex items-center justify-center shrink-0 shadow-2xs">
-            <img
-              src="/img/lojinha/lojinha-saldo.jpg"
-              alt="Ilustração botânica do saldo de flores"
-              className="w-full h-full object-cover rounded-full scale-110"
-            />
-          </div>
+          <img
+            src="/img/lojinha/lojinha-saldo.jpg"
+            alt="Ilustração botânica do saldo de flores"
+            className="w-24 h-24 sm:w-28 sm:h-28 object-contain mix-blend-multiply shrink-0 -my-2"
+          />
           <div>
-            <p className="text-sm sm:text-base font-semibold text-[#4A5E4D]">Seu Saldo Disponível</p>
-            <p className="text-3xl sm:text-4xl font-fraunces font-normal text-[#1F3A27] tabular-nums">
+            <p className="text-sm sm:text-base font-medium text-[#4A5E4D]">Seu Saldo Disponível</p>
+            <p className="mt-0.5 text-[2.25rem] sm:text-[2.75rem] leading-none font-fraunces font-normal tracking-[-0.02em] text-[#1F3A27] tabular-nums">
               {flowersCount} {flowersCount === 1 ? 'Flor' : 'Flores'}
             </p>
           </div>
         </div>
 
-        <div className="text-sm sm:text-base text-[#4A5E4D] bg-[#FCF7F9] border border-[#E4DAD5] rounded-lg px-5 py-3.5 max-w-md leading-relaxed">
+        <div className="text-sm sm:text-[15px] text-[#4A5E4D] max-w-sm leading-relaxed sm:pl-6 sm:border-l sm:border-[#E2CFBC]">
           Cada mãe indicada soma <strong className="text-[#1F3A27]">+3 Flores</strong> no seu saldo na hora. A partir de 15 flores você já pode resgatar benefícios.
         </div>
       </section>
 
       {feedback && (
-        <div className="p-4 rounded-xl bg-[#EBF3ED] border border-[#294D33]/25 text-[#1F3A27] text-base font-semibold flex items-center gap-2.5">
-          <CheckCircle2 size={20} className="shrink-0 text-[#294D33]" />
+        <div role="status" className="fl-notice fl-notice--success fl-sprout text-[15px] font-medium">
           <span>{feedback}</span>
         </div>
       )}
@@ -164,7 +157,7 @@ export default function LojinhaFloresScreen({
           Recompensas Disponíveis
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="fl-stagger grid grid-cols-1 md:grid-cols-2 gap-5">
           {RECOMPENSAS.map((item) => {
             const podeResgatar = flowersCount >= item.custo;
             const faltam = Math.max(0, item.custo - flowersCount);
@@ -172,25 +165,27 @@ export default function LojinhaFloresScreen({
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-xl border border-[#E4DAD5] p-6 sm:p-7 flex flex-col justify-between gap-6"
+                className={`fl-lift rounded-[18px] border p-6 sm:p-7 flex flex-col justify-between gap-6 ${
+                  podeResgatar
+                    ? 'bg-[#FFFDFC] border-[#C9DDCB] shadow-[0_1px_1px_rgba(43,40,41,.04),0_10px_28px_-18px_rgba(41,77,51,.35)]'
+                    : 'bg-[#FFFDFC] border-[#E4DAD5] shadow-[0_1px_1px_rgba(43,40,41,.04)]'
+                }`}
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5">
-                      <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white border border-[#E4DAD5] overflow-hidden flex items-center justify-center shrink-0 shadow-2xs">
-                        <img
-                          src={item.image}
-                          alt={item.alt}
-                          className="w-full h-full object-cover rounded-full scale-110"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span className="text-sm sm:text-base font-semibold text-[#4A5E4D]">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        className="w-20 h-20 sm:w-[88px] sm:h-[88px] object-contain mix-blend-multiply shrink-0 -my-1 -ml-1"
+                        loading="lazy"
+                      />
+                      <span className="text-sm sm:text-[15px] font-medium text-[#4A5E4D]">
                         {item.categoria}
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#F4DDE5]/70 border border-[#E8A9BB]/50 text-sm font-bold text-[#1F3A27] shrink-0 tabular-nums">
+                    <span className="fl-tag text-[14px] bg-[#F7E6EC] text-[#1F3A27] shrink-0 tabular-nums">
                       <img src="/icons/rosa.png" alt="" aria-hidden="true" className="w-4 h-4 object-contain" />
                       {item.custo} Flores
                     </span>
@@ -215,7 +210,7 @@ export default function LojinhaFloresScreen({
                       <button
                         type="button"
                         onClick={() => handleResgatar(item)}
-                        className="px-5 py-2.5 rounded-lg bg-[#294D33] hover:bg-[#1F3A27] text-white text-sm sm:text-base font-bold transition cursor-pointer"
+                        className="fl-btn fl-btn--primary"
                       >
                         Trocar {item.custo} Flores
                       </button>
@@ -228,7 +223,7 @@ export default function LojinhaFloresScreen({
                       <button
                         type="button"
                         onClick={onOpenInvite}
-                        className="px-5 py-2.5 rounded-lg bg-[#FCF7F9] hover:bg-[#F1E6E1] border border-[#E4DAD5] text-[#1F3A27] text-sm sm:text-base font-semibold transition cursor-pointer"
+                        className="fl-btn fl-btn--secondary"
                       >
                         Ganhar flores
                       </button>
@@ -242,7 +237,7 @@ export default function LojinhaFloresScreen({
       </section>
 
       {/* Meus Vouchers Resgatados */}
-      <section className="bg-white rounded-xl border border-[#E4DAD5] p-5 sm:p-6 space-y-4">
+      <section className="fl-surface p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-fraunces font-normal text-[#1F3A27]">

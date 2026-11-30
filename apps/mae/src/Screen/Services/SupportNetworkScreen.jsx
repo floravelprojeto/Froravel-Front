@@ -1,20 +1,6 @@
 // src/Screen/Services/SupportNetworkScreen.jsx
 import React, { useState, useMemo, useEffect } from "react";
-import {
-  Video,
-  ArrowLeft,
-  Clock,
-  CheckCircle,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  SearchX,
-  GraduationCap,
-  HeartHandshake,
-  Star,
-  MessageSquareHeart,
-  ShieldCheck,
-} from "lucide-react";
+import { Video, ArrowLeft, Clock, CheckCircle, ChevronLeft, ChevronRight, Loader2, SearchX, GraduationCap, Star, MessageSquareHeart } from 'lucide-react';
 
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? "http://localhost:8080" : "");
@@ -580,13 +566,12 @@ export default function SupportNetworkScreen({
                     {profEmFoco.name}
                   </h1>
                   <div className="mt-2.5 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 text-sm whitespace-nowrap">
-                      <Star size={14} className="fill-amber-400 text-amber-500" />
-                      <span className="font-semibold text-[#1F3A27] tabular-nums">
+                    <span className="inline-flex items-baseline gap-1.5 text-sm whitespace-nowrap">
+                      <span className="font-fraunces text-[19px] leading-none text-[#1F3A27] tabular-nums">
                         {Number(profEmFoco.rating || 4.9).toFixed(1)}
                       </span>
                       <span className="text-[#4A5E4D]">
-                        · {profEmFoco.positiveStarsCount || sessionsCount} estrelas
+                        de 5 · {profEmFoco.positiveStarsCount || sessionsCount} avaliações
                       </span>
                     </span>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E4DAD5] text-xs font-medium text-[#1F3A27]">
@@ -921,7 +906,7 @@ export default function SupportNetworkScreen({
                           <Star key={idx} size={14} className="fill-amber-400 text-amber-400" />
                         ))}
                       </div>
-                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E3EDE5] text-[#1F3A27]">
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#E3EDE5] text-[#1F3A27]">
                         {rev.expectativa}
                       </span>
                     </div>
@@ -958,7 +943,6 @@ export default function SupportNetworkScreen({
       {/* Cabeçalho Padronizado com Canal de Denúncias */}
       <header className="mb-8 space-y-1.5">
         <div className="flex items-center gap-2.5 text-[#1F3A27]">
-          <HeartHandshake size={22} aria-hidden="true" />
           <h1 className="text-2xl sm:text-3xl font-fraunces font-normal text-[#1F3A27]">
             Rede de apoio profissional
           </h1>
@@ -1017,7 +1001,7 @@ export default function SupportNetworkScreen({
             id="sortMode"
             value={sortMode}
             onChange={(e) => setSortMode(e.target.value)}
-            className="rounded-full border border-[#E4DAD5] bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#1F3A27] outline-none focus:border-[#294D33] cursor-pointer"
+            className="rounded-control border border-[#E4DAD5] bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#1F3A27] outline-none focus:border-[#294D33] cursor-pointer"
           >
             <option value="equilibrio">Todas as Psicólogas Credenciadas (Ordem Equitativa)</option>
             <option value="patentes">Mais Experiência em Rodas & Acolhimentos</option>
@@ -1028,8 +1012,7 @@ export default function SupportNetworkScreen({
       </div>
 
       {/* AVISO ÉTICO CFP PARA AS MÃES (EVITA INTERPRETAÇÃO DE QUALIDADE COMPARATIVA) */}
-      <div className="rounded-2xl bg-[#EBF3ED]/80 border border-[#294D33]/20 p-3.5 sm:p-4 flex items-start gap-3">
-        <ShieldCheck className="w-4 h-4 text-[#294D33] shrink-0 mt-0.5" />
+      <div role="note" className="fl-notice fl-notice--privacy">
         <p className="text-[12px] text-stone-700 leading-relaxed">
           <strong className="text-[#1F3A27]">Acolhimento com Responsabilidade Ética (Diretriz CFP):</strong> Todas as psicólogas da Rede Florável possuem CRP ativo e especialização em saúde materna. Os selos certificam áreas de experiência, rodas comunitárias e participação no Fundo Social, não constituindo classificação comparativa de qualidade clínica.
         </p>
@@ -1058,7 +1041,7 @@ export default function SupportNetworkScreen({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-5 py-2.5 rounded-lg bg-[#294D33] hover:bg-[#1F3A27] text-[#FAF6F3] text-[13px] font-medium transition cursor-pointer"
+              className="fl-depth px-5 py-2.5 rounded-lg bg-[#294D33] hover:bg-[#1F3A27] text-[#FAF6F3] text-[13px] font-medium transition cursor-pointer"
             >
               Mostrar todas as profissionais
             </button>

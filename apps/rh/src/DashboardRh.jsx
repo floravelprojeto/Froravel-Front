@@ -1,25 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import {
-  Users,
-  Bell,
-  Download,
-  Menu,
-  ChevronLeft,
-  ShieldCheck,
-  Activity,
-  Lock,
-  CheckCircle2,
-  FileSpreadsheet,
-  FileCheck2,
-  ExternalLink,
-  AlertTriangle,
-  RefreshCw,
-  LogIn,
-  Layers,
-  LogOut,
-  Building2,
-  Settings,
-} from "lucide-react";
+import { Users, Bell, Download, Menu, ChevronLeft, Activity, Lock, CheckCircle2, FileSpreadsheet, FileCheck2, ExternalLink, RefreshCw, LogIn, Layers, LogOut, Building2, Settings } from 'lucide-react';
 import {
   ResponsiveContainer,
   PieChart,
@@ -414,7 +394,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
 
             <a
               href={LANDING_URL}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4DDE5]/80 hover:bg-[#F4DDE5] text-xs font-semibold text-[#294D33] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-[#F4DDE5]/80 hover:bg-[#F4DDE5] text-xs font-semibold text-[#294D33] transition-colors shadow-2xs"
               title="Voltar à Landing Page principal"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -425,7 +405,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
               <button
                 type="button"
                 onClick={() => setActiveMenu("inicio")}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-stone-200 text-xs font-semibold text-stone-700 hover:text-[#294D33] hover:border-stone-300 transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-control bg-white border border-stone-200 text-xs font-semibold text-stone-700 hover:text-[#294D33] hover:border-stone-300 transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#294D33] cursor-pointer"
               >
                 <span>Voltar ao Overview</span>
               </button>
@@ -446,7 +426,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                   setShowProfileMenu(false);
                 }}
                 disabled={!company}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-control bg-white border border-slate-200/80 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors shadow-2xs disabled:opacity-50 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-[#73937E]" />
                 <span className="hidden sm:inline">Exportar Relatório</span>
@@ -486,7 +466,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                   setShowExportMenu(false);
                   setShowProfileMenu(false);
                 }}
-                className="relative p-2 rounded-full bg-white border border-slate-200/80 text-slate-500 hover:text-[#294D33] transition-colors shadow-2xs cursor-pointer"
+                className="relative p-2 rounded-control bg-white border border-slate-200/80 text-slate-500 hover:text-[#294D33] transition-colors shadow-2xs cursor-pointer"
               >
                 <Bell className="w-4 h-4" />
                 {!notifRead && (
@@ -599,7 +579,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                           setShowProfileMenu(false);
                           onLogout();
                         }}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#9B1C1C] hover:bg-[#FDE8E8]/60 transition cursor-pointer"
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#7A2E3A] hover:bg-[#FBF0F0]/60 transition cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>Sair do painel RH</span>
@@ -613,7 +593,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
         </header>
 
         {/* CONTAINER */}
-        <div className="px-6 lg:px-10 pt-6 space-y-6 max-w-7xl">
+        <div key={activeMenu} className="fl-rise px-6 lg:px-10 pt-6 space-y-6 max-w-7xl">
           {activeMenu === "inicio" && (
             <>
               {loading && (
@@ -647,11 +627,8 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                   className="bg-white border border-red-200 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FDE8E8] text-[#9B1C1C] flex items-center justify-center shrink-0">
-                      <AlertTriangle className="w-5 h-5" aria-hidden="true" />
-                    </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#9B1C1C]">
+                      <h3 className="text-sm font-bold text-[#7A2E3A]">
                         Não foi possível carregar o painel corporativo
                       </h3>
                       <p className="text-xs text-stone-600 mt-1">{error.message}</p>
@@ -662,7 +639,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                       <button
                         type="button"
                         onClick={onLogout}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#294D33] text-white text-xs font-bold hover:bg-[#1e3a27] transition cursor-pointer"
+                        className="fl-depth inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-[#294D33] text-white text-xs font-bold hover:bg-[#1e3a27] transition cursor-pointer"
                       >
                         <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Fazer login novamente</span>
@@ -671,7 +648,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                     <button
                       type="button"
                       onClick={loadDashboardData}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-200 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-control border border-stone-200 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50 transition cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Tentar novamente</span>
@@ -698,7 +675,6 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
 
                     <div className="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-lg bg-white border border-[#E4DAD5] text-xs text-[#2B2829]">
                       <span className="inline-flex items-center gap-1.5 font-bold text-[#294D33]">
-                        <ShieldCheck className="w-4 h-4 text-[#4A5E4D]" />
                         K-Anonimato (K ≥ {parametroK}) Ativo:
                       </span>
                       <span>
@@ -965,7 +941,6 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                   <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div className="lg:col-span-7 bg-white rounded-xl p-6 border border-[#E4DAD5] flex flex-col justify-between space-y-4">
                       <div className="flex items-start gap-3">
-                        <Lock className="w-5 h-5 text-[#294D33] shrink-0 mt-0.5" aria-hidden="true" />
                         <div>
                           <h3 className="text-sm font-bold text-[#1F3A27]">
                             Muralha de Fogo LGPD &amp; Telemetria Clínica Protegida
@@ -1006,7 +981,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                         <button
                           type="button"
                           onClick={() => setActiveMenu("licencas")}
-                          className="flex-1 py-2.5 px-4 rounded-md bg-[#294D33] hover:bg-[#1F3A27] text-white text-xs font-bold transition-colors cursor-pointer"
+                          className="fl-depth flex-1 py-2.5 px-4 rounded-md bg-[#294D33] hover:bg-[#1F3A27] text-white text-xs font-bold transition-colors cursor-pointer"
                         >
                           Gerenciar Licenças
                         </button>

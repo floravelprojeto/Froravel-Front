@@ -157,7 +157,7 @@ export default function Footer() {
                       className="text-[#516B55] hover:text-[#294D33] transition-colors flex items-center gap-1.5"
                     >
                       <span>{item.label}</span>
-                      <span className="text-[10px] text-emerald-800 font-semibold">↗</span>
+                      <span className="text-[12px] text-emerald-800 font-semibold" aria-hidden="true">→</span>
                     </a>
                   ) : (
                     <Link
@@ -245,7 +245,7 @@ export default function Footer() {
           >
             <button
               onClick={() => setActiveLegalModal(null)}
-              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-full transition cursor-pointer"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -267,7 +267,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => setActiveLegalModal(null)}
-                className="py-2.5 px-6 rounded-full bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
+                className="fl-depth py-2.5 px-6 rounded-control bg-[#294D33] text-white text-xs font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
               >
                 Fechar
               </button>

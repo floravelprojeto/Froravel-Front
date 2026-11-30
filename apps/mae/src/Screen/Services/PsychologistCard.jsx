@@ -1,6 +1,6 @@
 // src/Screen/Services/PsychologistCard.jsx
 import React, { useState } from "react";
-import { ArrowRight, Star, Sparkles } from "lucide-react";
+import { ArrowRight } from 'lucide-react';
 import FloravelMedalBadge from "../../Components/Badges/FloravelMedalBadge";
 
 /**
@@ -99,16 +99,15 @@ export default function PsychologistCard({ professional, onSelectAgenda }) {
 
           {/* Linha 2: Estrelas limpas (sem fundo amarelo) + Selo */}
           <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-            <span className="inline-flex items-center gap-1.5 text-sm whitespace-nowrap">
-              <Star size={14} className="fill-amber-400 text-amber-500 shrink-0" />
-              <span className="font-semibold text-[#1F3A27] tabular-nums">{nota}</span>
+            <span className="inline-flex items-baseline gap-1.5 text-sm whitespace-nowrap" aria-label={`Nota ${nota} de 5, ${totalEstrelas} avaliações`}>
+              <span className="font-fraunces text-[17px] leading-none text-[#1F3A27] tabular-nums">{nota}</span>
               <span className="text-[#4A5E4D]">
-                · {totalEstrelas} estrelas
+                de 5 · {totalEstrelas} avaliações
               </span>
             </span>
 
             {professional.patenteNome && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EBF3ED] text-[#1F3A27] text-xs font-medium whitespace-nowrap">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#EBF3ED] text-[#1F3A27] text-xs font-medium whitespace-nowrap">
                 {professional.patenteNome}
               </span>
             )}
@@ -127,7 +126,7 @@ export default function PsychologistCard({ professional, onSelectAgenda }) {
         <div className="mt-1 pt-3 border-t border-[#E4DAD5] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             {isSocialPrice ? (
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EBF3ED] text-[#1F3A27] font-medium text-xs">
+              <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#EBF3ED] text-[#1F3A27] font-medium text-xs">
                 Gratuito · Fundo Florável
               </span>
             ) : (

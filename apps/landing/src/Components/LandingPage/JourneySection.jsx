@@ -174,7 +174,7 @@ export default function JourneySection() {
                 key={st.number}
                 type="button"
                 onClick={() => scrollToStep(idx)}
-                className={`shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
+                className={`shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-control text-xs font-medium transition-all duration-300 cursor-pointer ${
                   isAct
                     ? "bg-[#294D33] text-white shadow-xs"
                     : "bg-white text-[#294D33]/80 border border-[#294D33]/12 hover:border-[#294D33]/30"
@@ -310,7 +310,7 @@ export default function JourneySection() {
                     {st.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3.5 py-1.5 rounded-full bg-white text-xs font-medium text-[#294D33] border border-[#294D33]/8 shadow-[0_0_0_1px_rgba(0,0,0,0.02),0_1px_2px_0_rgba(0,0,0,0.06)]"
+                        className="px-3.5 py-1.5 rounded-md bg-white text-xs font-medium text-[#294D33] border border-[#294D33]/8 shadow-[0_0_0_1px_rgba(0,0,0,0.02),0_1px_2px_0_rgba(0,0,0,0.06)]"
                       >
                         {tag}
                       </span>

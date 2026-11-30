@@ -68,7 +68,7 @@ export default function PartnershipSection() {
               <div className="pt-2">
                 <button
                   onClick={() => setShowModal(true)}
-                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#294D33] hover:bg-[#1F3A27] text-white px-8 py-4 text-base font-semibold shadow-md transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                  className="fl-depth group inline-flex items-center justify-center gap-3 rounded-control bg-[#294D33] hover:bg-[#1F3A27] text-white px-8 py-4 text-base font-semibold  transition-all duration-300 hover:scale-[1.02] cursor-pointer"
                 >
                   <span>Seja uma empresa parceira</span>
                 </button>
@@ -116,7 +116,7 @@ export default function PartnershipSection() {
           <div className="relative w-full max-w-lg bg-[#FCF7F9] rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-[#E8A9BB]/60 text-left">
             <button
               onClick={() => { setShowModal(false); setFormSent(false); }}
-              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-full transition"
+              className="absolute top-5 right-5 text-[#516B55] hover:text-[#294D33] hover:bg-[#F4DDE5] p-2 rounded-control transition"
             >
               <X size={20} />
             </button>
@@ -174,7 +174,7 @@ export default function PartnershipSection() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] shadow-md transition mt-2 cursor-pointer"
+                  className="fl-depth w-full py-4 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27]  transition mt-2 cursor-pointer"
                 >
                   Enviar interesse em apoiar
                 </button>
@@ -189,7 +189,7 @@ export default function PartnershipSection() {
                 </p>
                 <button
                   onClick={() => { setShowModal(false); setFormSent(false); }}
-                  className="py-3 px-8 rounded-full bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
+                  className="fl-depth py-3 px-8 rounded-control bg-[#294D33] text-white text-sm font-semibold hover:bg-[#1f3c27] transition cursor-pointer"
                 >
                   Concluir
                 </button>

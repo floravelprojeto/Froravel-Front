@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Plus, Minus, Quote } from "lucide-react";
+import { ArrowRight, Plus, Minus } from 'lucide-react';
 
 /**
  * Bloco 2 da Nova Home: Contexto breve e humano sobre a necessidade do cuidado materno.
@@ -136,7 +136,7 @@ export function ComoAjudaPreviewSection() {
 
           <Link
             to="/explorar"
-            className="inline-flex items-center gap-2 rounded-full border border-[#294D33]/25 bg-white hover:bg-[#F4DDE5]/50 text-[#294D33] px-5 py-2.5 text-sm font-semibold transition shrink-0 self-start md:self-auto"
+            className="inline-flex items-center gap-2 rounded-control border border-[#294D33]/25 bg-white hover:bg-[#F4DDE5]/50 text-[#294D33] px-5 py-2.5 text-sm font-semibold transition shrink-0 self-start md:self-auto"
           >
             <span>Explorar todos os recursos</span>
             <ArrowRight size={15} />
@@ -196,7 +196,7 @@ export function ComoAjudaPreviewSection() {
                   }`}
                 >
                   <span
-                    className={`self-start px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                    className={`self-start px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider border ${
                       item.pillBg
                     } ${activeIdx === null ? "opacity-100" : "opacity-0"} transition-opacity duration-300`}
                   >
@@ -218,7 +218,7 @@ export function ComoAjudaPreviewSection() {
                 >
                   <div>
                     <span
-                      className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${item.pillBg}`}
+                      className={`inline-block px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border ${item.pillBg}`}
                     >
                       {item.tag}
                     </span>
@@ -238,7 +238,7 @@ export function ComoAjudaPreviewSection() {
                       {item.features.map((feat) => (
                         <span
                           key={feat}
-                          className={`px-3 py-1 rounded-full text-xs font-medium border ${item.pillBg}`}
+                          className={`px-3 py-1 rounded-md text-xs font-medium border ${item.pillBg}`}
                         >
                           {feat}
                         </span>
@@ -249,7 +249,7 @@ export function ComoAjudaPreviewSection() {
                       <Link
                         to={item.to}
                         onClick={(e) => e.stopPropagation()}
-                        className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${item.ctaClass}`}
+                        className={`inline-flex items-center gap-2 rounded-control px-6 py-3 text-sm font-semibold transition-all duration-300 ${item.ctaClass}`}
                       >
                         <span>{item.cta}</span>
                         <ArrowRight size={15} />
@@ -303,7 +303,7 @@ export function ComoAjudaPreviewSection() {
                       {item.features.map((feat) => (
                         <span
                           key={feat}
-                          className={`px-3 py-1 rounded-full text-xs font-medium border ${item.pillBg}`}
+                          className={`px-3 py-1 rounded-md text-xs font-medium border ${item.pillBg}`}
                         >
                           {feat}
                         </span>
@@ -312,7 +312,7 @@ export function ComoAjudaPreviewSection() {
                     <Link
                       to={item.to}
                       onClick={(e) => e.stopPropagation()}
-                      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${item.ctaClass}`}
+                      className={`inline-flex items-center gap-2 rounded-control px-5 py-2.5 text-sm font-semibold transition ${item.ctaClass}`}
                     >
                       <span>{item.cta}</span>
                       <ArrowRight size={14} />
@@ -361,23 +361,17 @@ export function ConviteFinalSection() {
 
   return (
     <section className="py-20 sm:py-28 bg-[#294D33] text-[#FCF7F9] relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#E8A9BB]/15 blur-[120px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-12 text-center space-y-14">
         {/* 3 Cards de Depoimentos com alta legibilidade */}
         <div className="space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:items-start text-left">
             {depoimentos.map((dep) => (
               <article
                 key={dep.nome}
-                className="rounded-2xl bg-white/10 border border-white/15 p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:bg-white/15"
+                className="rounded-[18px] bg-[#FBF6F2]/[0.06] border border-[#FBF6F2]/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_18px_40px_-28px_rgba(0,0,0,.5)] p-7 sm:p-8 flex flex-col justify-between gap-7 md:even:mt-10"
               >
-                <div className="space-y-3">
-                  <Quote size={20} className="text-[#E8A9BB]" />
-                  <p className="font-serif italic text-base sm:text-lg text-[#FCF7F9] leading-relaxed">
+                <div>
+                  <p className="font-serif italic text-[17px] sm:text-[19px] text-[#FCF7F9] leading-[1.55] tracking-[-0.005em]">
                     {dep.quote}
                   </p>
                 </div>
@@ -396,7 +390,7 @@ export function ConviteFinalSection() {
                     <p className="text-sm font-semibold text-[#FCF7F9] font-sans">
                       {dep.nome}
                     </p>
-                    <p className="text-xs sm:text-sm text-[#E8A9BB] font-sans">
+                    <p className="text-[13px] sm:text-sm text-[#F0C2CF] font-sans">
                       {dep.detalhe}
                     </p>
                   </div>
@@ -408,10 +402,10 @@ export function ConviteFinalSection() {
           <div>
             <Link
               to="/impacto"
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 hover:bg-white hover:text-[#294D33] text-[#FCF7F9] px-7 py-3 text-sm font-semibold transition-all duration-300"
+              className="fl-btn fl-btn--on-dark group"
             >
               <span>Ler mais depoimentos</span>
-              <ArrowRight size={16} />
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
             </Link>
           </div>
         </div>
@@ -430,15 +424,15 @@ export function ConviteFinalSection() {
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/cadastro"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E8A9BB] text-[#1F3224] hover:bg-[#F4DDE5] px-8 py-4 text-base font-bold transition shadow-lg"
+              className="fl-btn fl-btn--blush fl-btn--lg w-full sm:w-auto group"
             >
               <span>Começar minha jornada gratuita</span>
-              <ArrowRight size={18} />
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
             </Link>
 
             <Link
               to="/explorar"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-white px-7 py-4 text-base font-semibold transition"
+              className="fl-btn fl-btn--on-dark fl-btn--lg w-full sm:w-auto"
             >
               <span>Explorar caminhos</span>
             </Link>

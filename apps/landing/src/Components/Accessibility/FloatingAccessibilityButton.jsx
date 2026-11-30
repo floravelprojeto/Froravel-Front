@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Volume2, VolumeX } from "lucide-react";
+import { Volume2 } from 'lucide-react';
 import { useAccessibility } from "./AccessibilityContext";
 import AccessibilityModal from "./AccessibilityModal";
 import UniversalAccessibilityIcon from "./UniversalAccessibilityIcon";
@@ -94,7 +94,7 @@ export default function FloatingAccessibilityButton() {
                 e.stopPropagation();
                 stopSpeaking();
               }}
-              className="absolute -top-1 -left-1 w-6 h-6 rounded-full bg-[#E8A9BB] text-[#294D33] border-2 border-white flex items-center justify-center shadow-md animate-bounce"
+              className="absolute -top-1 -left-1 w-6 h-6 rounded-full bg-[#E8A9BB] text-[#294D33] border-2 border-white flex items-center justify-center shadow-md animate-pulse"
               title="Leitor de tela ativo. Clique para pausar."
             >
               <Volume2 size={13} strokeWidth={2.5} />

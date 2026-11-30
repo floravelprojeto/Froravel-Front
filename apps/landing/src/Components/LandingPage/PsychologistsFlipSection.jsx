@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Minus, ArrowLeft, ArrowRight, HeartHandshake } from "lucide-react";
+import { Plus, Minus, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const PSYCHOLOGISTS = [
   {
@@ -182,7 +182,7 @@ export default function PsychologistsFlipSection() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/profissionais"
-              className="inline-flex items-center gap-2 rounded-full bg-[#294D33] text-[#FCF7F9] hover:bg-[#1f3c27] px-6 py-3 text-sm font-semibold transition shadow-sm font-sans"
+              className="fl-depth inline-flex items-center gap-2 rounded-control bg-[#294D33] text-[#FCF7F9] hover:bg-[#1f3c27] px-6 py-3 text-sm font-semibold transition  font-sans"
             >
               <span>Ver rede e modelo clínico</span>
               <ArrowRight size={16} />
@@ -243,7 +243,7 @@ export default function PsychologistsFlipSection() {
                       </button>
 
                       {/* Tag sutil no rodapé da foto */}
-                      <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-bold text-[#294D33] font-sans">
+                      <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs text-[10px] font-bold text-[#294D33] font-sans">
                         {psi.crp}
                       </span>
                     </div>
@@ -289,7 +289,6 @@ export default function PsychologistsFlipSection() {
 
                       <div className="mt-3.5 text-left flex-1 min-h-0 overflow-y-auto pr-1">
                         <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A8435F] mb-1.5">
-                          <HeartHandshake size={14} />
                           <span>Mensagem para você</span>
                         </div>
                         <p className="font-serif italic text-sm sm:text-[15px] text-[#294D33] leading-relaxed">
@@ -304,7 +303,7 @@ export default function PsychologistsFlipSection() {
                       </span>
                       <Link
                         to="/cadastro"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#294D33] text-white px-4 py-2 text-xs font-semibold hover:bg-[#1f3c27] transition shrink-0"
+                        className="fl-depth inline-flex items-center gap-1.5 rounded-control bg-[#294D33] text-white px-4 py-2 text-xs font-semibold hover:bg-[#1f3c27] transition shrink-0"
                       >
                         <span>Agendar</span>
                         <ArrowRight size={13} />

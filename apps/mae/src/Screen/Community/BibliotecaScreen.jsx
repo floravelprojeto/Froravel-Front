@@ -261,14 +261,14 @@ export default function BibliotecaScreen() {
             {/* Botão fechar */}
             <button
               onClick={() => setSelectedArticle(null)}
-              className="absolute top-5 right-5 text-stone-400 hover:text-[#294D33] hover:bg-[#F4DDE5]/40 p-2 rounded-full transition cursor-pointer"
+              className="absolute top-5 right-5 text-stone-400 hover:text-[#294D33] hover:bg-[#F4DDE5]/40 p-2 rounded-control transition cursor-pointer"
             >
               <X size={22} />
             </button>
 
             {/* Categoria e tempo */}
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F4DDE5] text-[#294D33]">
+              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-md bg-[#F4DDE5] text-[#294D33]">
                 {selectedArticle.cat}
               </span>
               <span className="text-xs text-stone-500 flex items-center gap-1">
@@ -326,7 +326,7 @@ export default function BibliotecaScreen() {
               <button
                 type="button"
                 onClick={() => setSelectedArticle(null)}
-                className="px-6 py-2.5 rounded-full bg-[#294D33] hover:bg-[#1f3c27] text-white text-xs font-bold transition shadow-sm cursor-pointer"
+                className="fl-depth px-6 py-2.5 rounded-control bg-[#294D33] hover:bg-[#1f3c27] text-white text-xs font-bold transition  cursor-pointer"
               >
                 Concluir Leitura
               </button>

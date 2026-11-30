@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../../../packages/shared/src/styles/floravel-ui.css";
 
 html[data-font-scale] .text-\[10px\] { font-size: calc(10px * var(--floravel-font-scale, 1)) !important; }
 html[data-font-scale] .text-\[11px\] { font-size: calc(11px * var(--floravel-font-scale, 1)) !important; }

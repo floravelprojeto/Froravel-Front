@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle, ArrowRight, ArrowLeft, Loader2, Sparkles, PhoneCall, MessageCircleHeart, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { CheckCircle, ArrowRight, ArrowLeft, Loader2, PhoneCall, MessageCircleHeart } from 'lucide-react';
 import { getIllustrationBgClass } from '../../utils/illustrationFrame';
 
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -449,9 +449,6 @@ export default function CheckInScreen({ setActiveTab }) {
           {/* Cabeçalho Acolhedor */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4DAD5]">
             <div className="flex items-start sm:items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-[#F4DDE5] text-[#294D33] flex items-center justify-center shrink-0">
-                <HeartHandshake size={26} />
-              </div>
               <div>
                 <p className="text-sm font-semibold text-[#A8435F]">
                   Espaço Seguro & Sem Julgamento
@@ -461,7 +458,7 @@ export default function CheckInScreen({ setActiveTab }) {
                 </h2>
               </div>
             </div>
-            <span className="self-start sm:self-center text-xs font-semibold text-[#294D33] bg-[#EBF3ED] border border-[#294D33]/20 px-3 py-1 rounded-full shrink-0">
+            <span className="self-start sm:self-center text-xs font-semibold text-[#294D33] bg-[#EBF3ED] border border-[#294D33]/20 px-3 py-1 rounded-md shrink-0">
               Sigilo LGPD Garantido
             </span>
           </div>
@@ -492,7 +489,7 @@ export default function CheckInScreen({ setActiveTab }) {
                     href="https://www.cvv.org.br/chat/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2.5 bg-[#294D33] hover:bg-[#1F3A27] text-white font-bold py-4 px-4 rounded-xl text-base transition cursor-pointer text-center"
+                    className="fl-depth flex items-center justify-center gap-2.5 bg-[#294D33] hover:bg-[#1F3A27] text-white font-bold py-4 px-4 rounded-xl text-base transition cursor-pointer text-center"
                   >
                     <MessageCircleHeart size={20} className="shrink-0" />
                     <span>Chat Silencioso CVV</span>
@@ -519,7 +516,6 @@ export default function CheckInScreen({ setActiveTab }) {
             <div className="lg:col-span-5 bg-[#FCF7F9] border border-[#E4DAD5] rounded-xl p-5 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <h3 className="text-base font-bold text-[#1F3A27] flex items-center gap-2">
-                  <ShieldCheck size={18} className="text-[#294D33]" />
                   <span>Rede de Afeto (&quot;Anjo da Guarda&quot;)</span>
                 </h3>
                 <p className="text-sm text-[#4A5E4D] leading-relaxed">
@@ -546,7 +542,7 @@ export default function CheckInScreen({ setActiveTab }) {
                 <button
                   type="button"
                   onClick={() => setActiveTab('appointments')}
-                  className="flex-1 px-4 py-3 rounded-xl bg-[#294D33] hover:bg-[#1F3A27] text-white text-sm sm:text-base font-bold transition cursor-pointer"
+                  className="fl-depth flex-1 px-4 py-3 rounded-xl bg-[#294D33] hover:bg-[#1F3A27] text-white text-sm sm:text-base font-bold transition cursor-pointer"
                 >
                   Falar com Psicóloga
                 </button>
@@ -583,13 +579,13 @@ export default function CheckInScreen({ setActiveTab }) {
         <div className="flex flex-col sm:flex-row items-center gap-3 justify-center w-full">
           <button
             onClick={() => setActiveTab('groups')}
-            className="bg-[#294D33] hover:bg-[#1f3c27] text-white px-7 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition w-full sm:w-auto shadow-xs cursor-pointer"
+            className="fl-depth bg-[#294D33] hover:bg-[#1f3c27] text-white px-7 py-3.5 rounded-control text-sm font-bold flex items-center justify-center gap-2 transition w-full sm:w-auto  cursor-pointer"
           >
             Ver Rodas de Conversa <ArrowRight size={16} />
           </button>
           <button
             onClick={() => setActiveTab('home')}
-            className="text-stone-600 hover:text-stone-900 px-6 py-3.5 text-sm font-bold transition w-full sm:w-auto border border-stone-200 rounded-full bg-white cursor-pointer"
+            className="text-stone-600 hover:text-stone-900 px-6 py-3.5 text-sm font-bold transition w-full sm:w-auto border border-stone-200 rounded-control bg-white cursor-pointer"
           >
             Voltar ao início
           </button>
@@ -606,7 +602,7 @@ export default function CheckInScreen({ setActiveTab }) {
       <div className="mb-6 sm:mb-8">
         <div className="flex justify-between items-center text-xs text-[#4A5E4D] font-semibold mb-2.5">
           <span className="flex items-center gap-1.5 text-[#1F3A27]">
-            <Sparkles size={14} className="text-[#294D33]" /> Check-in Emocional ({currentStep + 1} de {QUIZ_QUESTIONS.length})
+            Check-in Emocional ({currentStep + 1} de {QUIZ_QUESTIONS.length})
           </span>
           {currentStep > 0 && (
             <button

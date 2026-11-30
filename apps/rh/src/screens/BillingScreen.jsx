@@ -1,4 +1,4 @@
-import { Building2, CreditCard, ShieldCheck, FileText, Download, Calendar, CheckCircle2, Clock } from "lucide-react";
+import { Building2, CreditCard, FileText, Download, Calendar, CheckCircle2, Clock } from 'lucide-react';
 
 const VALOR_POR_LICENCA = 49.9;
 
@@ -134,7 +134,7 @@ export default function BillingScreen({ company = null, relatorio = null, onTrig
                 <FileText className="w-5 h-5" aria-hidden="true" />
                 <h3 className="text-base sm:text-lg font-bold">Histórico de Faturas & NF-e</h3>
               </div>
-              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#EBF3EE] text-[#1F3A27]">
+              <span className="text-xs font-semibold px-3 py-1 rounded-md bg-[#EBF3EE] text-[#1F3A27]">
                 {faturasFicticias.length} faturas
               </span>
             </div>
@@ -151,7 +151,7 @@ export default function BillingScreen({ company = null, relatorio = null, onTrig
                         {fatura.competencia}
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                        className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-md ${
                           fatura.status === "Paga"
                             ? "bg-[#EBF3EE] text-[#03543F]"
                             : "bg-amber-50 text-amber-800 border border-amber-200"
@@ -177,7 +177,7 @@ export default function BillingScreen({ company = null, relatorio = null, onTrig
                     <button
                       type="button"
                       onClick={() => handleBaixarDocumento(fatura)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#294D33] hover:bg-[#FCF7F9] transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-control border border-stone-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#294D33] hover:bg-[#FCF7F9] transition cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
                       {fatura.status === "Paga" ? "NF-e" : "Boleto"}
@@ -224,7 +224,6 @@ export default function BillingScreen({ company = null, relatorio = null, onTrig
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#EBF3EE] text-xs sm:text-sm text-[#1F3A27] flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 shrink-0 text-[#294D33]" aria-hidden="true" />
             <span>Dados sincronizados com a API corporativa Florável.</span>
           </div>
         </div>

@@ -25,22 +25,22 @@ export const APP_LINKS = {
   // 1. Landing Page Institucional (apps/landing)
   landing:
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_LANDING_URL) ||
-    (isLocalEnvironment ? 'http://localhost:5173' : 'https://froravel-front.vercel.app'),
+    (isLocalEnvironment ? 'http://localhost:5173' : 'https://www.floravel.com.br'),
 
   // 2. Área da Mãe / PWA (apps/mae)
   mae:
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_MAE_APP_URL) ||
-    (isLocalEnvironment ? 'http://localhost:5174' : 'https://floravel-mae.vercel.app'),
+    (isLocalEnvironment ? 'http://localhost:5174' : 'https://mae.floravel.com.br'),
 
   // 3. Portal do Terapeuta / Psicólogo (apps/psicologo)
   terapeuta:
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_TERAPEUTA_APP_URL) ||
-    (isLocalEnvironment ? 'http://localhost:5175' : 'https://psicologo-blue.vercel.app'),
+    (isLocalEnvironment ? 'http://localhost:5175' : 'https://psicologo.floravel.com.br'),
 
   // 4. Dashboard RH Corporativo B2B (apps/rh)
   rh:
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_RH_APP_URL) ||
-    (isLocalEnvironment ? 'http://localhost:5176' : 'https://rh-lilac-two.vercel.app'),
+    (isLocalEnvironment ? 'http://localhost:5176' : 'https://rh.floravel.com.br'),
 };
 
 /**
