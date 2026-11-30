@@ -201,6 +201,22 @@ export default function SalaAcolhimento() {
   const jitsiContainerRef = useRef(null);
   const jitsiApiRef = useRef(null);
 
+  // Com o Jitsi montado, os botões comandam a chamada real e o estado volta pelos eventos
+  // (audio/videoMuteStatusChanged, screenSharingStatusChanged). Sem Jitsi, só a prévia local muda.
+  const alternarMicrofone = () => {
+    if (jitsiApiRef.current) jitsiApiRef.current.executeCommand('toggleAudio');
+    else setMicLigado((v) => !v);
+  };
+
+  const alternarCamera = () => {
+    if (jitsiApiRef.current) jitsiApiRef.current.executeCommand('toggleVideo');
+    else setCamLigada((v) => !v);
+  };
+
+  const alternarCompartilhamentoTela = () => {
+    if (jitsiApiRef.current) jitsiApiRef.current.executeCommand('toggleShareScreen');
+  };
+
   // Participantes e aviso sonoro/visual rápido de entrada na sala
   const [participantes, setParticipantes] = useState(SESSOES_AGENDADAS_SALA[0].participantes);
   const [somEntradaAtivo, setSomEntradaAtivo] = useState(true);
@@ -347,6 +363,10 @@ export default function SalaAcolhimento() {
               DEFAULT_REMOTE_DISPLAY_NAME: 'Participante',
             },
           });
+          // Mantém os botões da barra Florável sincronizados com o estado real da chamada
+          api.addListener('audioMuteStatusChanged', ({ muted }) => setMicLigado(!muted));
+          api.addListener('videoMuteStatusChanged', ({ muted }) => setCamLigada(!muted));
+          api.addListener('screenSharingStatusChanged', ({ on }) => setTelaCompartilhada(Boolean(on)));
           jitsiApiRef.current = api;
           setJitsiAtivo(true);
         } catch {
@@ -366,6 +386,7 @@ export default function SalaAcolhimento() {
           jitsiApiRef.current = null;
         }
         setJitsiAtivo(false);
+        setTelaCompartilhada(false);
         if (API_BASE) {
           sairSala({
             apiBase: API_BASE,
@@ -1135,7 +1156,7 @@ export default function SalaAcolhimento() {
           {/* Barra de Controles Inferior */}
           <footer className="h-20 bg-black/60 backdrop-blur-md border-t border-white/10 flex items-center justify-center gap-4 px-6 shrink-0">
             <button
-              onClick={() => setMicLigado((v) => !v)}
+              onClick={alternarMicrofone}
               className={`p-3.5 rounded-control transition cursor-pointer shadow-md ${
                 micLigado ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white hover:bg-red-600'
               }`}
@@ -1145,7 +1166,7 @@ export default function SalaAcolhimento() {
             </button>
 
             <button
-              onClick={() => setCamLigada((v) => !v)}
+              onClick={alternarCamera}
               className={`p-3.5 rounded-control transition cursor-pointer shadow-md ${
                 camLigada ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white hover:bg-red-600'
               }`}
@@ -1155,11 +1176,19 @@ export default function SalaAcolhimento() {
             </button>
 
             <button
-              onClick={() => setTelaCompartilhada((v) => !v)}
-              className={`p-3.5 rounded-control transition cursor-pointer shadow-md ${
+              onClick={alternarCompartilhamentoTela}
+              disabled={!jitsiAtivo}
+              className={`p-3.5 rounded-control transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed ${
                 telaCompartilhada ? 'bg-[#294D33] text-white' : 'bg-white/15 text-white hover:bg-white/25'
-              }`}
-              title="Compartilhar Tela"
+              } ${jitsiAtivo ? 'cursor-pointer' : ''}`}
+              title={
+                !jitsiAtivo
+                  ? 'Aguardando a conexão da chamada para compartilhar a tela'
+                  : telaCompartilhada
+                    ? 'Parar de compartilhar a tela'
+                    : 'Compartilhar Tela'
+              }
+              aria-pressed={telaCompartilhada}
             >
               <Share2 className="w-5 h-5" />
             </button>
@@ -1316,10 +1345,10 @@ export default function SalaAcolhimento() {
                     </select>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                     <div>
                       <label className="block text-xs font-bold text-stone-700 mb-1">
-                        Nome do Responsável (opcional)
+                        Responsável (opcional)
                       </label>
                       <input
                         type="text"
@@ -1331,7 +1360,7 @@ export default function SalaAcolhimento() {
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-stone-700 mb-1">
-                        WhatsApp / SMS para Consentimento
+                        WhatsApp / SMS
                       </label>
                       <input
                         type="tel"
@@ -1397,6 +1426,9 @@ export default function SalaAcolhimento() {
                     href="tel:100"
                     className="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-stone-200 hover:border-amber-300 transition"
                   >
+                    <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                      <PhoneCall className="w-4 h-4" />
+                    </div>
                     <div>
                       <p className="text-xs font-bold text-[#1F3A27]">Disque 100</p>
                       <p className="text-[11px] text-stone-500">Proteção à Adolescente / ECA</p>

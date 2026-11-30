@@ -150,6 +150,18 @@ export default function MeetingRoomModal({
   const jitsiContainerRef = useRef(null);
   const jitsiApiRef = useRef(null);
 
+  // Com o Jitsi montado, os botões comandam a chamada real e o estado volta pelos eventos
+  // (audio/videoMuteStatusChanged). Sem Jitsi (lobby/prévia), só o estado local muda.
+  const alternarMicrofone = () => {
+    if (jitsiApiRef.current) jitsiApiRef.current.executeCommand('toggleAudio');
+    else setIsMicOn((v) => !v);
+  };
+
+  const alternarCamera = () => {
+    if (jitsiApiRef.current) jitsiApiRef.current.executeCommand('toggleVideo');
+    else setIsCameraOn((v) => !v);
+  };
+
   // Captura única e contínua da Webcam (sem pedir permissão novamente entre lobby e sala, desliga se Jitsi assumir)
   const shouldCaptureCamera = isOpen && isCameraOn && stage !== 'post_call' && !jitsiAtivo;
 
@@ -329,6 +341,9 @@ export default function MeetingRoomModal({
         };
         api.addListener('videoConferenceLeft', encerrarJitsi);
         api.addListener('readyToClose', encerrarJitsi);
+        // Mantém os botões da barra Florável sincronizados com o estado real da chamada
+        api.addListener('audioMuteStatusChanged', ({ muted }) => setIsMicOn(!muted));
+        api.addListener('videoMuteStatusChanged', ({ muted }) => setIsCameraOn(!muted));
         jitsiApiRef.current = api;
         setJitsiAtivo(true);
       } catch {
@@ -1127,7 +1142,7 @@ export default function MeetingRoomModal({
             <div className="flex items-center gap-2.5 sm:gap-3 mx-auto md:mx-0">
               <button
                 type="button"
-                onClick={() => setIsMicOn(!isMicOn)}
+                onClick={alternarMicrofone}
                 className={`w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer ${
                   isMicOn ? 'bg-[#3c4043] hover:bg-[#4a4e52] text-white' : 'bg-[#ea4335] hover:bg-red-600 text-white'
                 }`}
@@ -1138,7 +1153,7 @@ export default function MeetingRoomModal({
 
               <button
                 type="button"
-                onClick={() => setIsCameraOn(!isCameraOn)}
+                onClick={alternarCamera}
                 className={`w-11 h-11 rounded-full flex items-center justify-center transition cursor-pointer ${
                   isCameraOn ? 'bg-[#3c4043] hover:bg-[#4a4e52] text-white' : 'bg-[#ea4335] hover:bg-red-600 text-white'
                 }`}

@@ -85,17 +85,45 @@ html, body {
 }
 
 /* 4. REGRAS GLOBAIS DE ACESSIBILIDADE */
-.font-scale-normal {
-  font-size: 16px;
-}
-.font-scale-large {
-  font-size: 18px;
-}
-.font-scale-extra {
-  font-size: 20px;
-}
+/* A escala é aplicada no <html> (PsiAccessibilityContext): rem já acompanha.
+   Os tamanhos fixos text-[Npx] são multiplicados por --psi-font-scale aqui. */
+.font-scale-normal,
+.font-scale-large,
+.font-scale-extra,
 .font-scale-huge {
-  font-size: 22px;
+  font-size: 1rem;
+}
+
+html[data-font-scale] .text-\[10px\] { font-size: calc(10px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[11px\] { font-size: calc(11px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[12px\] { font-size: calc(12px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[12\.5px\] { font-size: calc(12.5px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[13px\] { font-size: calc(13px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[13\.5px\] { font-size: calc(13.5px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[14px\] { font-size: calc(14px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[14\.5px\] { font-size: calc(14.5px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[15px\] { font-size: calc(15px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[16px\] { font-size: calc(16px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[17px\] { font-size: calc(17px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[22px\] { font-size: calc(22px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[26px\] { font-size: calc(26px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[30px\] { font-size: calc(30px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[36px\] { font-size: calc(36px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[38px\] { font-size: calc(38px * var(--psi-font-scale, 1)); }
+html[data-font-scale] .text-\[40px\] { font-size: calc(40px * var(--psi-font-scale, 1)); }
+
+/* Variantes responsivas precisam vir depois para não serem anuladas pelas regras acima */
+@media (width >= 40rem) {
+  html[data-font-scale] .sm\:text-\[11px\] { font-size: calc(11px * var(--psi-font-scale, 1)); }
+  html[data-font-scale] .sm\:text-\[14px\] { font-size: calc(14px * var(--psi-font-scale, 1)); }
+  html[data-font-scale] .sm\:text-\[16px\] { font-size: calc(16px * var(--psi-font-scale, 1)); }
+  html[data-font-scale] .sm\:text-\[26px\] { font-size: calc(26px * var(--psi-font-scale, 1)); }
+  html[data-font-scale] .sm\:text-\[40px\] { font-size: calc(40px * var(--psi-font-scale, 1)); }
+}
+@media (width >= 48rem) {
+  html[data-font-scale] .md\:text-\[15px\] { font-size: calc(15px * var(--psi-font-scale, 1)); }
+  html[data-font-scale] .md\:text-\[26px\] { font-size: calc(26px * var(--psi-font-scale, 1)); }
+  html[data-font-scale] .md\:text-\[38px\] { font-size: calc(38px * var(--psi-font-scale, 1)); }
 }
 
 .spacing-expanded * {
