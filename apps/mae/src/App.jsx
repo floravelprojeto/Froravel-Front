@@ -190,6 +190,43 @@ function AppContent() {
       localStorage.setItem('floravel_flores_saldo', String(flowersCount));
     } catch {}
   }, [flowersCount]);
+
+  useEffect(() => {
+    let active = true;
+    try {
+      const token = localStorage.getItem('floravel_jwt');
+      const sessao = JSON.parse(localStorage.getItem('floravel_mae_sessao') || '{}');
+      const maeId = sessao?.perfilId || sessao?.usuarioId;
+      if (!token || !maeId) return;
+
+      fetch(`${getApiBase()}/api/maes/${encodeURIComponent(maeId)}/flores`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!active || !data) return;
+          if (typeof data.saldoFlores === 'number') {
+            setFlowersCount(data.saldoFlores);
+          }
+          if (Array.isArray(data.resgates)) {
+            const normalizados = data.resgates.map((r) => ({
+              id: r.id,
+              titulo: r.titulo,
+              custo: r.custo,
+              codigo: r.codigoVoucher || r.codigo,
+              data: r.dataResgate
+                ? new Date(r.dataResgate).toLocaleDateString('pt-BR')
+                : new Date().toLocaleDateString('pt-BR'),
+            }));
+            localStorage.setItem('floravel_resgates_flores', JSON.stringify(normalizados));
+          }
+        })
+        .catch(() => {});
+    } catch {}
+    return () => {
+      active = false;
+    };
+  }, []);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [isGlobalDenunciaOpen, setIsGlobalDenunciaOpen] = useState(false);
   const [denunciaTarget, setDenunciaTarget] = useState({ targetUser: '', targetCodigoPublico: '', context: 'Plataforma Geral' });
@@ -605,7 +642,13 @@ function AppContent() {
           {activeTab === 'flores' && (
             <LojinhaFloresScreen
               flowersCount={flowersCount}
-              onSpendFlowers={(custo) => setFlowersCount((prev) => Math.max(0, prev - custo))}
+              onSpendFlowers={(custo, novoSaldoServidor) =>
+                setFlowersCount((prev) =>
+                  typeof novoSaldoServidor === 'number'
+                    ? novoSaldoServidor
+                    : Math.max(0, prev - custo)
+                )
+              }
               onOpenInvite={() => setIsInviteModalOpen(true)}
               onGoToNetwork={() => handleTabChange('network')}
             />

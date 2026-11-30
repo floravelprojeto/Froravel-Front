@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Share2, Copy } from 'lucide-react';
+import { getApiBase } from '@floravel/shared';
 
 const RECOMPENSAS = [
   {
@@ -70,19 +71,69 @@ export default function LojinhaFloresScreen({
   const [feedback, setFeedback] = useState('');
   const [copiadoCodigo, setCopiadoCodigo] = useState('');
 
-  const handleResgatar = (item) => {
-    if (flowersCount < item.custo) return;
+  const [resgatandoId, setResgatandoId] = useState('');
 
-    const novoVoucher = {
+  const handleResgatar = async (item) => {
+    if (flowersCount < item.custo || resgatandoId) return;
+
+    let novoVoucher = {
       id: `${item.id}-${Date.now()}`,
       titulo: item.titulo,
       custo: item.custo,
       codigo: gerarVoucher(),
       data: new Date().toLocaleDateString('pt-BR'),
     };
+    let novoSaldoServidor;
+
+    try {
+      const token = localStorage.getItem('floravel_jwt');
+      const sessao = JSON.parse(localStorage.getItem('floravel_mae_sessao') || '{}');
+      const maeId = sessao?.perfilId || sessao?.usuarioId;
+
+      if (token && maeId) {
+        setResgatandoId(item.id);
+        const res = await fetch(`${getApiBase()}/api/maes/${encodeURIComponent(maeId)}/flores/resgatar`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            recompensaId: item.id,
+            titulo: item.titulo,
+            custo: item.custo,
+          }),
+        });
+        if (!res.ok) {
+          const payload = await res.json().catch(() => ({}));
+          setFeedback(payload?.message || 'Não foi possível concluir o resgate agora.');
+          setTimeout(() => setFeedback(''), 5000);
+          return;
+        }
+        const data = await res.json();
+        if (typeof data.saldoFlores === 'number') {
+          novoSaldoServidor = data.saldoFlores;
+        }
+        if (data.resgate) {
+          novoVoucher = {
+            id: data.resgate.id || novoVoucher.id,
+            titulo: data.resgate.titulo || item.titulo,
+            custo: data.resgate.custo || item.custo,
+            codigo: data.resgate.codigoVoucher || novoVoucher.codigo,
+            data: data.resgate.dataResgate
+              ? new Date(data.resgate.dataResgate).toLocaleDateString('pt-BR')
+              : novoVoucher.data,
+          };
+        }
+      }
+    } catch {
+      // fallback local caso esteja offline/demo
+    } finally {
+      setResgatandoId('');
+    }
 
     if (onSpendFlowers) {
-      onSpendFlowers(item.custo);
+      onSpendFlowers(item.custo, novoSaldoServidor);
     }
 
     const atualizados = [novoVoucher, ...resgates];

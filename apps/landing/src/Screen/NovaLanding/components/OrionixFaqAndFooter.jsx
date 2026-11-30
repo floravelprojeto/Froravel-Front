@@ -341,6 +341,34 @@ export default function OrionixFaqAndFooter({ onOpenTriagem, onOpenCorporateModa
                     <strong className="block text-[#1F3A27]">Apoio Imediato 24h:</strong>
                     CVV — Ligue 188 (Gratuito)
                   </li>
+                  <li className="pt-2 border-t border-[#294D33]/10">
+                    <a
+                      href={APP_LINKS.mae}
+                      className="font-semibold text-[#294D33] hover:underline"
+                    >
+                      Baixar Aplicativo (PWA)
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://linktr.ee/floraveloficial"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#294D33]"
+                    >
+                      Linktree Florável ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/Daniellramos09/Froravel-Front"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#294D33]"
+                    >
+                      GitHub (Frontend) ↗
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>

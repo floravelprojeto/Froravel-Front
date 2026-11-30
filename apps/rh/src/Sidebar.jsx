@@ -13,6 +13,7 @@ export default function Sidebar({
   const menuItems = [
     { id: "inicio", label: "Página inicial" },
     { id: "licencas", label: "Gestão de Licenças" },
+    { id: "cartas", label: "Cartas das Mães" },
     { id: "relatorios", label: "Relatórios de Saúde" },
     { id: "faturamento", label: "Faturamento" },
     { id: "config", label: "Configurações" },

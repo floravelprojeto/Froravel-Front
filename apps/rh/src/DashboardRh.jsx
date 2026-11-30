@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Users, Bell, Download, Menu, ChevronLeft, Activity, Lock, CheckCircle2, FileSpreadsheet, FileCheck2, ExternalLink, RefreshCw, LogIn, Layers, LogOut, Building2, Settings } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -15,6 +16,7 @@ import {
 
 import Sidebar from "./Sidebar";
 import LicensesScreen from "./screens/LicensesScreen";
+import CartasMaesScreen from "./screens/CartasMaesScreen";
 import HealthReportsScreen from "./screens/HealthReportsScreen";
 import BillingScreen from "./screens/BillingScreen";
 import SettingsScreen from "./screens/SettingsScreen";
@@ -109,9 +111,63 @@ const DEMO_LICENSES = [
   { id: "lic-7", nomeColaboradora: "Patrícia Souza", emailCorporativo: "patricia.souza@techmaes.com.br", departamento: "Pessoas & Cultura", codigoCorporativo: "TECH-N4C1H6", status: "REVOGADA", dataConvite: "2026-09-20" },
 ];
 
+function LogoutConfirmModal({ isOpen, onConfirm, onCancel }) {
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fadeIn"
+      onClick={onCancel}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rh-logout-titulo"
+        className="bg-[#FFFDFC] rounded-[18px] p-8 max-w-sm w-full shadow-[0_2px_6px_rgba(43,40,41,.06),0_28px_56px_-24px_rgba(31,58,39,.4)] text-center font-dmsans border border-[#EADFDA] text-[#2B2829] animate-scaleUp"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h3
+          id="rh-logout-titulo"
+          className="text-[26px] font-fraunces font-normal tracking-[-0.015em] text-[#1F3A27] mb-2"
+        >
+          Sair da conta?
+        </h3>
+        <p className="text-[14.5px] text-[#5A5254] mb-7 leading-relaxed">
+          Tem certeza de que deseja sair do painel Florável Corporate?
+        </p>
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="fl-btn fl-btn--secondary flex-1"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="fl-btn fl-btn--danger flex-1"
+          >
+            Sim, sair
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export default function DashboardRh({ session = null, onLogout, isDemoMode = false }) {
   const [activeMenu, setActiveMenu] = useState("inicio");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [showNotifMenu, setShowNotifMenu] = useState(false);
   const [notifRead, setNotifRead] = useState(false);
@@ -375,7 +431,16 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
         setMobileMenuOpen={setMobileMenuOpen}
         session={session}
         company={company}
-        onLogout={onLogout}
+        onLogout={onLogout ? () => setIsLogoutModalOpen(true) : undefined}
+      />
+
+      <LogoutConfirmModal
+        isOpen={isLogoutModalOpen}
+        onConfirm={() => {
+          setIsLogoutModalOpen(false);
+          onLogout?.();
+        }}
+        onCancel={() => setIsLogoutModalOpen(false)}
       />
 
       {/* Conteúdo Principal */}
@@ -577,7 +642,7 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
                         type="button"
                         onClick={() => {
                           setShowProfileMenu(false);
-                          onLogout();
+                          setIsLogoutModalOpen(true);
                         }}
                         className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#7A2E3A] hover:bg-[#FBF0F0]/60 transition cursor-pointer"
                       >
@@ -1014,6 +1079,14 @@ export default function DashboardRh({ session = null, onLogout, isDemoMode = fal
               onRetry={loadDashboardData}
               onLogout={onLogout}
               onLicensesUpdated={refreshLicensesAndReport}
+              onTriggerToast={showToast}
+            />
+          )}
+
+          {activeMenu === "cartas" && (
+            <CartasMaesScreen
+              empresaId={company?.id}
+              isDemoMode={isDemoMode}
               onTriggerToast={showToast}
             />
           )}
