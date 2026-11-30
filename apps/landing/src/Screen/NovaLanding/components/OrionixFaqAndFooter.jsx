@@ -361,7 +361,7 @@ export default function OrionixFaqAndFooter({ onOpenTriagem, onOpenCorporateModa
                   </li>
                   <li>
                     <a
-                      href="https://github.com/Daniellramos09/Froravel-Front"
+                      href="https://github.com/floravelprojeto/Froravel-Front"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-[#294D33]"

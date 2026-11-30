@@ -258,7 +258,7 @@ export default function Footer() {
                 <ExternalLink size={12} aria-hidden="true" />
               </a>
               <a
-                href="https://github.com/Daniellramos09/Froravel-Front"
+                href="https://github.com/floravelprojeto/Froravel-Front"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#516B55] hover:text-[#294D33] transition-colors flex items-center gap-1.5"

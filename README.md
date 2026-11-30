@@ -44,7 +44,7 @@
 |  **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | Diário emocional, triagem EPDS, rodas, Clube de Flores e cartas ao RH |
 |  **Portal do Terapeuta** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | Agenda, sala ao vivo, mães atendidas e selo CRP |
 |  **Dashboard RH (B2B)** | [rh.floravel.com.br](https://rh.floravel.com.br) | Licenças corporativas, cartas das mães e relatórios K-Anonimato ($K \ge 5$) |
-|  **API Back-end** | [floravel-backend-api](https://github.com/Daniellramos09/floravel-backend-api) | Núcleo RESTful em Java 21 + Spring Boot |
+|  **API Back-end** | [floravel-backend-api](https://github.com/floravelprojeto/floravel-backend-api) | Núcleo RESTful em Java 21 + Spring Boot |
 |  **Redes Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade Florável |
 
 ---
