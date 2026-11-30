@@ -234,5 +234,5 @@ Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mai
 * **Débora** — obrigado por acreditar no projeto, ajudar no **pitch** e viabilizar as **aulas de AWS** que levaram a Florável para a nuvem.
 * **Aurora** *(Professora de Comunicação)* — obrigado pelo cuidado com nossos currículos e por nos ensinar a comunicar nossa história com verdade.
 * **Cláudia** *(Professora de Projeto)* — obrigado pela condução humana e organizada até a entrega final no **Demo Day**.
-* **Bigode** *(Professor 
+* **Bigode** *(Mentor) — obrigado pelas diversas calls e dicas que foram extremamente importante para a construção do projeto e forma como moldamos ele.
 > *Levaremos o aprendizado e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
