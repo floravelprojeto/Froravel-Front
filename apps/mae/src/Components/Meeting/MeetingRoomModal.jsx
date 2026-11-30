@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { Video, VideoOff, Mic, MicOff, PhoneOff, MessageSquare, Hand, ShieldAlert, Users, Heart, Send, Star, CheckCircle, X, Volume2, Subtitles, LayoutGrid, Pin, Share2 } from 'lucide-react';
 import DenunciaModal from '../Safety/DenunciaModal';
@@ -10,10 +10,32 @@ import {
   enviarMensagemSala,
   buildJitsiRoomName,
   loadJitsiExternalApi,
+  getApiBase,
 } from '@floravel/shared';
 
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : getApiBase());
+
+// Sessão da mãe logada (gravada no login); usada para nome, e-mail e foto na chamada
+function lerSessaoMae() {
+  try {
+    return JSON.parse(localStorage.getItem('floravel_mae_sessao') || 'null') || {};
+  } catch {
+    return {};
+  }
+}
+
+// Compara nomes ignorando sufixos como "(Host)" ou "(CRP ...)" e maiúsculas
+const normalizarNome = (nome) => String(nome || '').split(' (')[0].trim().toLowerCase();
+
+const iniciaisDe = (nome) =>
+  String(nome || '')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((parte) => parte[0].toUpperCase())
+    .join('') || '?';
 
 // Gerenciador singleton de câmera: evita pedir permissão 2x (transição lobby -> chamada ou StrictMode)
 const camManager = {
@@ -126,12 +148,8 @@ export default function MeetingRoomModal({
   const [isDenunciaOpen, setIsDenunciaOpen] = useState(false);
   const [denunciaTarget, setDenunciaTarget] = useState(null);
 
-  // Chat da chamada
-  const [chatMessages, setChatMessages] = useState([
-    { id: 1, sender: 'Dra. Helena Souza (Host)', text: 'Bem-vindas ao nosso canal seguro, meninas. Fiquem à vontade para ligar a câmera ou apenas ouvir.', time: '19:02', isHost: true },
-    { id: 2, sender: 'Camila Rocha', text: 'Boa noite! Muito bom estar aqui com vocês hoje.', time: '19:04' },
-    { id: 3, sender: 'Beatriz Lima', text: 'Essa semana foi difícil com o sono da bebê, precisava muito dessa roda.', time: '19:06' },
-  ]);
+  // Chat da chamada (começa vazio; mensagens vêm do backend via SSE ou são enviadas aqui)
+  const [chatMessages, setChatMessages] = useState([]);
   const [newMsg, setNewMsg] = useState('');
 
   // Estados do Feedback Pós-Reunião
@@ -149,6 +167,15 @@ export default function MeetingRoomModal({
   const [jitsiAtivo, setJitsiAtivo] = useState(false);
   const jitsiContainerRef = useRef(null);
   const jitsiApiRef = useRef(null);
+  // Quem entrou de fato na chamada de vídeo (eventos do Jitsi): { id, nome, saiu }
+  const [jitsiParticipantes, setJitsiParticipantes] = useState([]);
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const sessaoMae = useMemo(() => lerSessaoMae(), [isOpen]);
+  const nomeMae = sessaoMae?.nome?.trim() || 'Você';
+  const primeiroNomeMae = nomeMae.split(' ')[0];
+  const iniciaisMae = iniciaisDe(nomeMae);
+  const fotoMae = sessaoMae?.fotoUrl || '/img/ilustracoes/florescer.jpg';
 
   // Com o Jitsi montado, os botões comandam a chamada real e o estado volta pelos eventos
   // (audio/videoMuteStatusChanged). Sem Jitsi (lobby/prévia), só o estado local muda.
@@ -268,14 +295,8 @@ export default function MeetingRoomModal({
     if (!isOpen || stage !== 'in_call') return;
     let cancelled = false;
     const token = typeof window !== 'undefined' ? localStorage.getItem('floravel_jwt') : null;
-    const sessaoMae = (() => {
-      try {
-        return JSON.parse(localStorage.getItem('floravel_mae_sessao') || 'null');
-      } catch {
-        return null;
-      }
-    })();
-    const nomeMae = sessaoMae?.nome || 'Mariana Silva';
+    const sessaoMae = lerSessaoMae();
+    const nomeMae = sessaoMae?.nome?.trim() || 'Mãe Florável';
 
     if (API_BASE) {
       entrarSala({
@@ -344,6 +365,27 @@ export default function MeetingRoomModal({
         // Mantém os botões da barra Florável sincronizados com o estado real da chamada
         api.addListener('audioMuteStatusChanged', ({ muted }) => setIsMicOn(!muted));
         api.addListener('videoMuteStatusChanged', ({ muted }) => setIsCameraOn(!muted));
+        // Registra quem realmente entrou na chamada (inclui quem já estava na sala ao entrar)
+        const registrarParticipanteJitsi = ({ id, displayName, displayname }) => {
+          if (!id) return;
+          const nome = String(displayName || displayname || '').trim();
+          setJitsiParticipantes((prev) => {
+            const idx = prev.findIndex((p) => p.id === id);
+            if (idx === -1) return [...prev, { id, nome: nome || 'Participante', saiu: false }];
+            const atual = prev[idx];
+            if ((nome && atual.nome !== nome) || atual.saiu) {
+              const copia = [...prev];
+              copia[idx] = { ...atual, nome: nome || atual.nome, saiu: false };
+              return copia;
+            }
+            return prev;
+          });
+        };
+        api.addListener('participantJoined', registrarParticipanteJitsi);
+        api.addListener('displayNameChange', registrarParticipanteJitsi);
+        api.addListener('participantLeft', ({ id }) => {
+          setJitsiParticipantes((prev) => prev.map((p) => (p.id === id ? { ...p, saiu: true } : p)));
+        });
         jitsiApiRef.current = api;
         setJitsiAtivo(true);
       } catch {
@@ -380,65 +422,72 @@ export default function MeetingRoomModal({
     ? '/img/fotopsicologo/psicologa2.jpg'
     : '/img/fotopsicologo/psicologa1.jpg';
 
-  const participants = [
-    { 
-      id: 'therapist', 
-      codigoPublico: '#FLR-P14H90',
-      name: therapistName, 
-      shortName: therapistName.split(' (')[0],
-      role: 'Anfitriã(o) (Host) • Psicologia Perinatal', 
-      isHost: true,
-      isSpeaking: true, 
-      img: therapistImg 
-    },
-    { 
-      id: 'user', 
-      codigoPublico: localStorage.getItem('floravel_codigo_publico') || '#FLR-M8R4K2',
-      name: 'Você (Mariana Silva)', 
-      shortName: 'Você (Mariana)',
-      role: 'Participante', 
-      isHost: false,
-      isSpeaking: false, 
-      isUser: true,
-      img: '/img/ilustracoes/florescer.jpg' 
-    },
-    { 
-      id: 'part1', 
-      codigoPublico: '#FLR-M2C8R4',
-      name: 'Camila Rocha', 
-      shortName: 'Camila Rocha',
-      role: 'Mãe do Gael (3m)', 
-      isHost: false,
-      isSpeaking: false, 
-      img: '/img/ilustracoes/mae-bebe-tranquilidade.jpg' 
-    },
-    { 
-      id: 'part2', 
-      codigoPublico: '#FLR-M9B5L7',
-      name: 'Beatriz Lima', 
-      shortName: 'Beatriz Lima',
-      role: 'Mãe da Alice (5m)', 
-      isHost: false,
-      isSpeaking: false, 
-      img: '/img/ilustracoes/acolhimento.jpg' 
-    },
-  ];
+  const nomeTerapeuta = therapistName.split(' (')[0];
 
-  const participantesRegistro = [
-    ...participants.filter((p) => !p.isUser).map((p) => ({
-      id: p.id,
-      nome: p.shortName || p.name,
-      role: p.isHost ? 'Anfitriã (Psicóloga)' : 'Participante',
-      codigoPublico: p.codigoPublico,
-    })),
-    ...participantesHistorico
-      .filter((hp) => hp?.nome && !participants.some((p) => (p.shortName || p.name) === hp.nome || p.name === hp.nome))
-      .map((hp, idx) => ({
+  // Pessoas reais da chamada: eventos do Jitsi + eventos do backend (SSE), sem duplicar
+  // a anfitriã nem a própria mãe. Quem saiu continua no registro pós-encontro.
+  const outrasPessoas = (() => {
+    const vistos = new Set([normalizarNome(nomeTerapeuta), normalizarNome(nomeMae)]);
+    const lista = [];
+    const adicionar = (pessoa) => {
+      const chave = normalizarNome(pessoa.nome);
+      if (!chave || vistos.has(chave)) return;
+      vistos.add(chave);
+      lista.push(pessoa);
+    };
+    jitsiParticipantes.forEach((p) =>
+      adicionar({ id: `jitsi-${p.id}`, nome: p.nome, role: 'Participante', ativa: !p.saiu })
+    );
+    participantesHistorico.forEach((hp, idx) =>
+      adicionar({
         id: hp.usuarioId || hp.perfilId || `sse-${idx}`,
         nome: hp.nome,
         role: hp.role === 'PSICOLOGO' ? 'Anfitriã (Psicóloga)' : 'Participante',
-        codigoPublico: hp.codigoPublico || `#FLR-${String(hp.usuarioId || hp.nome).slice(-6).toUpperCase().replace(/[^A-Z0-9]/g, 'X')}`,
+        codigoPublico: hp.codigoPublico,
+        ativa: true,
+      })
+    );
+    return lista;
+  })();
+
+  const participants = [
+    {
+      id: 'therapist',
+      name: therapistName,
+      shortName: nomeTerapeuta,
+      role: 'Anfitriã(o) (Host) • Psicologia Perinatal',
+      isHost: true,
+      isSpeaking: true,
+      img: therapistImg,
+    },
+    {
+      id: 'user',
+      codigoPublico: sessaoMae?.codigoPublico || localStorage.getItem('floravel_codigo_publico') || undefined,
+      name: `Você (${nomeMae})`,
+      shortName: `Você (${primeiroNomeMae})`,
+      role: 'Participante',
+      isHost: false,
+      isSpeaking: false,
+      isUser: true,
+      img: fotoMae,
+    },
+    ...outrasPessoas
+      .filter((p) => p.ativa)
+      .map((p) => ({
+        id: p.id,
+        codigoPublico: p.codigoPublico,
+        name: p.nome,
+        shortName: p.nome,
+        role: p.role,
+        isHost: false,
+        isSpeaking: false,
+        img: '/img/ilustracoes/acolhimento.jpg',
       })),
+  ];
+
+  const participantesRegistro = [
+    { id: 'therapist', nome: nomeTerapeuta, role: 'Anfitriã (Psicóloga)' },
+    ...outrasPessoas.map(({ id, nome, role, codigoPublico }) => ({ id, nome, role, codigoPublico })),
   ];
 
   useEffect(() => {
@@ -448,6 +497,9 @@ export default function MeetingRoomModal({
       setExpectativa('');
       setAchouTexto('');
       setRating(5);
+      setChatMessages([]);
+      setJitsiParticipantes([]);
+      setParticipantesHistorico([]);
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
@@ -480,7 +532,7 @@ export default function MeetingRoomModal({
         tipoCanal: 'video_grupo',
       }))
     );
-  }, [isOpen, stage, participantesHistorico.length]);
+  }, [isOpen, stage, participantesHistorico.length, jitsiParticipantes.length]);
 
   if (!isOpen) return null;
 
@@ -504,7 +556,7 @@ export default function MeetingRoomModal({
     const texto = newMsg.trim();
     const msgObj = {
       id: `msg-${Date.now()}`,
-      sender: 'Mariana Silva (Mãe)',
+      sender: `${nomeMae} (Mãe)`,
       text: texto,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       isHost: false
@@ -517,7 +569,7 @@ export default function MeetingRoomModal({
       await enviarMensagemSala({
         apiBase: API_BASE,
         salaId,
-        remetente: 'Mariana Silva (Mãe)',
+        remetente: `${nomeMae} (Mãe)`,
         texto,
         isHost: false,
         token,
@@ -586,10 +638,10 @@ export default function MeetingRoomModal({
             <div className="flex items-center gap-4">
               <div className="hidden sm:flex items-center gap-2.5 text-right">
                 <div>
-                  <p className="text-xs font-bold text-stone-800">mariana.silva@floravel.com.br</p>
+                  <p className="text-xs font-bold text-stone-800">{sessaoMae?.email || nomeMae}</p>
                   <p className="text-[11px] text-emerald-700 font-medium">Conta Verificada</p>
                 </div>
-                <img src="/img/ilustracoes/florescer.jpg" alt="Mariana" className="w-9 h-9 rounded-full object-cover border border-[#E8A9BB]" />
+                <img src={fotoMae} alt={nomeMae} className="w-9 h-9 rounded-full object-cover border border-[#E8A9BB]" />
               </div>
 
               <button
@@ -617,7 +669,7 @@ export default function MeetingRoomModal({
                 ) : (
                   <div className="flex flex-col items-center justify-center text-white">
                     <div className="w-24 h-24 rounded-full bg-[#294D33] flex items-center justify-center text-3xl font-fraunces font-bold mb-3 shadow-inner">
-                      MS
+                      {iniciaisMae}
                     </div>
                     <p className="text-sm text-stone-300 font-medium">Sua câmera está desligada</p>
                   </div>
@@ -625,7 +677,7 @@ export default function MeetingRoomModal({
 
                 {/* Tag Nome no canto superior esquerdo */}
                 <div className="absolute top-4 left-4 px-3 py-1 rounded-lg bg-black/50 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-2">
-                  <span>Mariana Silva (Você)</span>
+                  <span>{nomeMae} (Você)</span>
                 </div>
 
                 {/* Indicador de Microfone Ativo no canto inferior esquerdo */}
@@ -854,7 +906,7 @@ export default function MeetingRoomModal({
                     {pinnedParticipant.isUser && !isCameraOn ? (
                       <div className="flex flex-col items-center justify-center">
                         <div className="w-24 h-24 rounded-full bg-[#294D33] flex items-center justify-center text-3xl font-bold">
-                          MS
+                          {iniciaisMae}
                         </div>
                         <p className="text-xs text-stone-400 mt-2">Câmera desativada</p>
                       </div>
@@ -916,7 +968,7 @@ export default function MeetingRoomModal({
                         {p.isUser && !isCameraOn ? (
                           <div className="flex flex-col items-center justify-center">
                             <div className="w-14 h-14 rounded-full bg-[#294D33] flex items-center justify-center text-lg font-bold">
-                              MS
+                              {iniciaisMae}
                             </div>
                             <span className="text-[11px] text-stone-400 mt-1">Câmera desligada</span>
                           </div>
@@ -983,7 +1035,7 @@ export default function MeetingRoomModal({
                       {p.isUser && !isCameraOn ? (
                         <div className="flex flex-col items-center justify-center">
                           <div className="w-20 h-20 rounded-full bg-[#294D33] flex items-center justify-center text-2xl font-bold">
-                            MS
+                            {iniciaisMae}
                           </div>
                           <span className="text-xs text-stone-400 mt-2">Câmera desligada</span>
                         </div>
@@ -1067,6 +1119,11 @@ export default function MeetingRoomModal({
                     </div>
 
                     <div className="flex-1 p-4 space-y-3 overflow-y-auto">
+                      {chatMessages.length === 0 && (
+                        <p className="text-xs text-stone-400 text-center py-6">
+                          Nenhuma mensagem ainda. Escreva a primeira para o grupo.
+                        </p>
+                      )}
                       {chatMessages.map((m) => (
                         <div key={m.id} className={`p-3 rounded-2xl text-xs ${m.isHost ? 'bg-[#EBF3ED] border border-[#294D33]/20' : 'bg-stone-100'}`}>
                           <div className="flex items-center justify-between mb-1">
@@ -1342,12 +1399,15 @@ export default function MeetingRoomModal({
                         <div className="min-w-0">
                           <p className="font-bold text-stone-800 truncate">{p.nome}</p>
                           <p className="text-[11px] text-stone-500">
-                            {p.role} · <span className="font-mono">{p.codigoPublico}</span>
+                            {p.role}
+                            {p.codigoPublico && (
+                              <> · <span className="font-mono">{p.codigoPublico}</span></>
+                            )}
                           </p>
                         </div>
                         <button
                           type="button"
-                          onClick={() => handleReportUser(`${p.nome} (${p.codigoPublico})`)}
+                          onClick={() => handleReportUser(p.codigoPublico ? `${p.nome} (${p.codigoPublico})` : p.nome)}
                           className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-red-700 bg-red-50 hover:bg-red-100 transition shrink-0 cursor-pointer"
                           title={`Denunciar ${p.nome}`}
                         >

@@ -1,8 +1,10 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { getApiBase } from '@floravel/shared';
 
 const PsiAccessibilityContext = createContext();
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : getApiBase());
 
 const DEFAULT_PSI_PROFILE = {
   id: null,

@@ -10,10 +10,13 @@ import {
   enviarMensagemSala,
   buildJitsiRoomName,
   loadJitsiExternalApi,
+  getApiBase,
 } from '@floravel/shared';
+import { usePsiAccessibility } from '../Components/Accessibility/PsiAccessibilityContext';
 
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : getApiBase());
 
 /**
  * Gera um aviso sonoro suave e ultra-rápido (~0.35s) nativo via Web Audio API
@@ -192,7 +195,7 @@ export default function SalaAcolhimento() {
   const [camLigada, setCamLigada] = useState(true);
   const [telaCompartilhada, setTelaCompartilhada] = useState(false);
   const [chatAberto, setChatAberto] = useState(true);
-  const [mensagens, setMensagens] = useState(SESSOES_AGENDADAS_SALA[0].mensagensIniciais);
+  const [mensagens, setMensagens] = useState([]);
   const [novaMensagem, setNovaMensagem] = useState('');
   const [confirmarSaida, setConfirmarSaida] = useState(false);
   const [segundos, setSegundos] = useState(0);
@@ -200,6 +203,21 @@ export default function SalaAcolhimento() {
   const [jitsiAtivo, setJitsiAtivo] = useState(false);
   const jitsiContainerRef = useRef(null);
   const jitsiApiRef = useRef(null);
+  // Nome dos participantes do Jitsi por id (o evento de saída só traz o id)
+  const jitsiNomesRef = useRef(new Map());
+  // Evita aviso/som duplicado quando a mesma mãe chega pelo Jitsi e pelo backend (SSE)
+  const anunciadasRef = useRef(new Set());
+
+  const { psiProfile } = usePsiAccessibility() || {};
+  const nomePsi = psiProfile?.nome?.trim() || 'Psicóloga Florável';
+  const iniciaisPsi =
+    nomePsi
+      .replace(/^(Dra?\.?)\s+/i, '')
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((parte) => parte[0].toUpperCase())
+      .join('') || '?';
 
   // Com o Jitsi montado, os botões comandam a chamada real e o estado volta pelos eventos
   // (audio/videoMuteStatusChanged, screenSharingStatusChanged). Sem Jitsi, só a prévia local muda.
@@ -252,7 +270,7 @@ export default function SalaAcolhimento() {
   const handleSelecionarSessao = (sessao) => {
     setSessaoSelecionada(sessao);
     setParticipantes(sessao.participantes);
-    setMensagens(sessao.mensagensIniciais);
+    setMensagens([]);
     setMaeSinalizada(sessao.participantes[sessao.participantes.length - 1]?.nome || 'Mariana Silva');
     setEmChamada(false);
   };
@@ -265,6 +283,8 @@ export default function SalaAcolhimento() {
       }
       return prev.map((p) => (p.nome === nomeMae ? { ...p, status: 'Conectada', micOn: true, camOn: true } : p));
     });
+    if (anunciadasRef.current.has(nomeMae)) return;
+    anunciadasRef.current.add(nomeMae);
     setEntradaBanner(`${nomeMae} conectou seu áudio e vídeo na sala.`);
     if (somEntradaAtivo) {
       playSoftArrivalChime();
@@ -274,6 +294,7 @@ export default function SalaAcolhimento() {
 
   const notificarSaidaParticipante = (nomeParticipante) => {
     if (!nomeParticipante) return;
+    anunciadasRef.current.delete(nomeParticipante);
     setParticipantes((prev) =>
       prev.map((p) => (p.nome === nomeParticipante ? { ...p, status: 'Desconectada', micOn: false, camOn: false } : p))
     );
@@ -315,13 +336,16 @@ export default function SalaAcolhimento() {
     const token = typeof window !== 'undefined' ? localStorage.getItem('floravel_jwt') : null;
 
     if (emChamada) {
+      // A lista da sessão agendada é só de inscritas; na chamada ficam apenas as que conectaram
+      setParticipantes((prev) => prev.filter((p) => String(p.id).startsWith('sse-')));
+      jitsiNomesRef.current = new Map();
       if (API_BASE) {
         atualizarStatusSala({ apiBase: API_BASE, salaId, status: 'AO_VIVO', token }).catch(() => {});
         entrarSala({
           apiBase: API_BASE,
           salaId,
           token,
-          participante: { nome: 'Dra. Helena Souza', role: 'PSICOLOGO' },
+          participante: { nome: nomePsi, role: 'PSICOLOGO' },
         }).catch(() => {});
       }
 
@@ -333,7 +357,7 @@ export default function SalaAcolhimento() {
             parentNode: jitsiContainerRef.current,
             width: '100%',
             height: '100%',
-            userInfo: { displayName: 'Dra. Helena Souza (Host)' },
+            userInfo: { displayName: `${nomePsi} (Host)` },
             configOverwrite: {
               prejoinPageEnabled: false,
               startWithAudioMuted: !micLigado,
@@ -367,6 +391,22 @@ export default function SalaAcolhimento() {
           api.addListener('audioMuteStatusChanged', ({ muted }) => setMicLigado(!muted));
           api.addListener('videoMuteStatusChanged', ({ muted }) => setCamLigada(!muted));
           api.addListener('screenSharingStatusChanged', ({ on }) => setTelaCompartilhada(Boolean(on)));
+          // Quem realmente entrou/saiu da chamada de vídeo
+          api.addListener('participantJoined', ({ id, displayName }) => {
+            const nome = String(displayName || '').trim() || 'Participante';
+            if (id) jitsiNomesRef.current.set(id, nome);
+            notificarEntradaMae(nome);
+          });
+          api.addListener('displayNameChange', ({ id, displayname }) => {
+            const novoNome = String(displayname || '').trim();
+            const antigo = jitsiNomesRef.current.get(id);
+            if (!id || !novoNome || antigo === novoNome) return;
+            jitsiNomesRef.current.set(id, novoNome);
+            setParticipantes((prev) => prev.map((p) => (p.nome === antigo ? { ...p, nome: novoNome } : p)));
+          });
+          api.addListener('participantLeft', ({ id }) => {
+            notificarSaidaParticipante(jitsiNomesRef.current.get(id));
+          });
           jitsiApiRef.current = api;
           setJitsiAtivo(true);
         } catch {
@@ -392,7 +432,7 @@ export default function SalaAcolhimento() {
             apiBase: API_BASE,
             salaId,
             token,
-            participante: { nome: 'Dra. Helena Souza', role: 'PSICOLOGO' },
+            participante: { nome: nomePsi, role: 'PSICOLOGO' },
           }).catch(() => {});
         }
       };
@@ -465,7 +505,7 @@ export default function SalaAcolhimento() {
     const texto = novaMensagem.trim();
     const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     const msg = {
-      remetente: 'Dra. Helena Souza (Host)',
+      remetente: `${nomePsi} (Host)`,
       texto,
       hora: agora,
     };
@@ -480,7 +520,7 @@ export default function SalaAcolhimento() {
         await enviarMensagemSala({
           apiBase: API_BASE,
           salaId,
-          remetente: 'Dra. Helena Souza (Host)',
+          remetente: `${nomePsi} (Host)`,
           texto,
           isHost: true,
           token,
@@ -510,6 +550,11 @@ export default function SalaAcolhimento() {
     setNotasCopiadas(true);
     setTimeout(() => setNotasCopiadas(false), 2500);
   };
+
+  // A mãe selecionada precisa estar na lista atual (que muda conforme as pessoas entram)
+  const maeSinalizadaAtual = participantes.some((p) => p.nome === maeSinalizada)
+    ? maeSinalizada
+    : participantes[0]?.nome || '';
 
   const handleEnviarSalvaguardaMenor = async (e) => {
     e.preventDefault();
@@ -739,9 +784,9 @@ export default function SalaAcolhimento() {
                     ) : (
                       <>
                         <div className="w-20 h-20 rounded-full bg-[#F4DDE5] text-[#294D33] font-bold text-2xl flex items-center justify-center shadow-md">
-                          HS
+                          {iniciaisPsi}
                         </div>
-                        <p className="mt-3 text-sm font-semibold tracking-wide">Dra. Helena Souza</p>
+                        <p className="mt-3 text-sm font-semibold tracking-wide">{nomePsi}</p>
                         <p className="text-xs text-stone-300">Câmera ativa · Prévia de teste</p>
                       </>
                     )}
@@ -959,9 +1004,9 @@ export default function SalaAcolhimento() {
                     ) : (
                       <>
                         <div className="w-20 h-20 rounded-full bg-[#F4DDE5] text-[#294D33] font-bold text-2xl flex items-center justify-center ring-4 ring-[#294D33]/30">
-                          HS
+                          {iniciaisPsi}
                         </div>
-                        <p className="mt-3 text-sm font-semibold">Dra. Helena Souza (Você)</p>
+                        <p className="mt-3 text-sm font-semibold">{nomePsi} (Você)</p>
                         <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-[#294D33] text-white mt-1">
                           Terapeuta Perinatal
                         </span>
@@ -980,7 +1025,7 @@ export default function SalaAcolhimento() {
                   ) : (
                     <MicOff className="w-3.5 h-3.5 text-red-400" />
                   )}
-                  <span>Dra. Helena</span>
+                  <span>{nomePsi.split(' ').slice(0, 2).join(' ')}</span>
                 </div>
               </div>
 
@@ -1317,7 +1362,7 @@ export default function SalaAcolhimento() {
                     Solicitação ECA Registrada
                   </h4>
                   <p className="text-xs text-stone-600 leading-relaxed max-w-sm mx-auto">
-                    O fluxo acolhedor de consentimento foi disparado para o responsável de <strong>{maeSinalizada}</strong>, garantindo que suas conversas sigam sob sigilo absoluto (ECA Art. 17).
+                    O fluxo acolhedor de consentimento foi disparado para o responsável de <strong>{maeSinalizadaAtual}</strong>, garantindo que suas conversas sigam sob sigilo absoluto (ECA Art. 17).
                   </p>
                 </div>
               ) : (
@@ -1333,10 +1378,15 @@ export default function SalaAcolhimento() {
                       Participante / Mãe identificada
                     </label>
                     <select
-                      value={maeSinalizada}
+                      value={maeSinalizadaAtual}
                       onChange={(e) => setMaeSinalizada(e.target.value)}
                       className="w-full rounded-xl border border-stone-200 px-3.5 py-2.5 text-xs font-semibold bg-white outline-none focus:border-[#294D33]"
                     >
+                      {participantes.length === 0 && (
+                        <option value="" disabled>
+                          Nenhuma participante conectada
+                        </option>
+                      )}
                       {participantes.map((p) => (
                         <option key={p.id} value={p.nome}>
                           {p.nome} ({p.bebe})

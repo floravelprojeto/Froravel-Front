@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { CheckCircle, ArrowRight, ArrowLeft, Loader2, PhoneCall, MessageCircleHeart } from 'lucide-react';
 import { getIllustrationBgClass } from '../../utils/illustrationFrame';
 
+import { getApiBase } from '@floravel/shared';
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : getApiBase());
 
 // Escala de Depressão Pós-parto de Edimburgo (EPDS — Cox, Holden & Sagovsky, 1987; Augusto et al., 1996 / DGS, 2005)
 // Itens 1, 2 e 4: cotação direta (0, 1, 2, 3) | Itens 3, 5, 6, 7, 8, 9 e 10: cotação inversa (3, 2, 1, 0) na ordem original
