@@ -12,67 +12,67 @@
 </p>
 
 <p align="center">
-  <a href="https://www.floravel.com.br"><strong>🌐 Plataforma</strong></a> &nbsp;·&nbsp;
-  <a href="https://mae.floravel.com.br"><strong>🤱 Espaço da Mãe</strong></a> &nbsp;·&nbsp;
-  <a href="https://psicologo.floravel.com.br"><strong>🩺 Portal do Terapeuta</strong></a> &nbsp;·&nbsp;
-  <a href="https://rh.floravel.com.br"><strong>🏢 Dashboard RH</strong></a> &nbsp;·&nbsp;
+  <a href="https://www.floravel.com.br"><strong> Plataforma</strong></a> &nbsp;·&nbsp;
+  <a href="https://mae.floravel.com.br"><strong> Espaço da Mãe</strong></a> &nbsp;·&nbsp;
+  <a href="https://psicologo.floravel.com.br"><strong> Portal do Terapeuta</strong></a> &nbsp;·&nbsp;
+  <a href="https://rh.floravel.com.br"><strong> Dashboard RH</strong></a> &nbsp;·&nbsp;
   <a href="https://linktr.ee/floraveloficial"><strong>🔗 Linktree</strong></a>
 </p>
 
 ---
 
-## 📑 Índice
+##  Índice
 
-1. [🌐 Portais & Canais](#-portais--canais)
-2. [🧭 Missão, Visão e Valores](#-missão-visão-e-valores)
-3. [💔 O Problema & Os 3 Pilares](#-o-problema--os-3-pilares)
-4. [🎨 Design System](#-design-system)
-5. [⚙️ Arquitetura do Front-end](#️-arquitetura-do-front-end)
-6. [📁 Estrutura de Pastas](#-estrutura-de-pastas)
-7. [🛠️ Stack Tecnológica](#️-stack-tecnológica)
-8. [🚀 Execução Local & Testes](#-execução-local--testes)
-9. [👥 Equipe Florável](#-equipe-florável)
-10. [🙏 Agradecimentos](#-agradecimentos)
+1. [ Portais & Canais](#-portais--canais)
+2. [ Missão, Visão e Valores](#-missão-visão-e-valores)
+3. [ O Problema & Os 3 Pilares](#-o-problema--os-3-pilares)
+4. [ Design System](#-design-system)
+5. [ Arquitetura do Front-end](#-arquitetura-do-front-end)
+6. [ Estrutura de Pastas](#-estrutura-de-pastas)
+7. [ Stack Tecnológica](#-stack-tecnológica)
+8. [ Execução Local & Testes](#-execução-local--testes)
+9. [ Equipe Florável](#-equipe-florável)
+10. [ Agradecimentos](#-agradecimentos)
 
 ---
 
-## 🌐 Portais & Canais
+##  Portais & Canais
 
 | Canal / Portal | Endereço | Descrição |
 | :--- | :--- | :--- |
-| 🌸 **Landing & Auth** | [www.floravel.com.br](https://www.floravel.com.br) | Apresentação, login unificado, cadastro e recuperação de senha |
-| 🤱 **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | Diário emocional, triagem EPDS, rodas, Clube de Flores e cartas ao RH |
-| 🩺 **Portal do Terapeuta** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | Agenda, sala ao vivo, mães atendidas e selo CRP |
-| 🏢 **Dashboard RH (B2B)** | [rh.floravel.com.br](https://rh.floravel.com.br) | Licenças corporativas, cartas das mães e relatórios K-Anonimato ($K \ge 5$) |
-| ⚙️ **API Back-end** | [floravel-backend-api](https://github.com/Daniellramos09/floravel-backend-api) | Núcleo RESTful em Java 21 + Spring Boot |
-| 📸 **Redes Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade Florável |
+|  **Landing & Auth** | [www.floravel.com.br](https://www.floravel.com.br) | Apresentação, login unificado, cadastro e recuperação de senha |
+|  **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | Diário emocional, triagem EPDS, rodas, Clube de Flores e cartas ao RH |
+|  **Portal do Terapeuta** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | Agenda, sala ao vivo, mães atendidas e selo CRP |
+|  **Dashboard RH (B2B)** | [rh.floravel.com.br](https://rh.floravel.com.br) | Licenças corporativas, cartas das mães e relatórios K-Anonimato ($K \ge 5$) |
+|  **API Back-end** | [floravel-backend-api](https://github.com/Daniellramos09/floravel-backend-api) | Núcleo RESTful em Java 21 + Spring Boot |
+|  **Redes Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade Florável |
 
 ---
 
-## 🧭 Missão, Visão e Valores
+##  Missão, Visão e Valores
 
-* **🎯 Missão:** Acolher gestantes e puérperas com escuta qualificada, ferramentas acessíveis e conexão segura com psicólogas verificadas pelo CRP.
-* **🔭 Visão:** Tornar o cuidado emocional materno um padrão acessível no Brasil, unindo famílias, especialistas e empresas (ESG).
-* **💚 Valores:** Acolhimento sem julgamentos · Ética clínica e sigilo (CFP & LGPD) · Acessibilidade real · Zero robô terapeuta · Transparência.
+* ** Missão:** Acolher gestantes e puérperas com escuta qualificada, ferramentas acessíveis e conexão segura com psicólogas verificadas pelo CRP.
+* ** Visão:** Tornar o cuidado emocional materno um padrão acessível no Brasil, unindo famílias, especialistas e empresas (ESG).
+* ** Valores:** Acolhimento sem julgamentos · Ética clínica e sigilo (CFP & LGPD) · Acessibilidade real · Zero robô terapeuta · Transparência.
 
 ---
 
-## 💔 O Problema & Os 3 Pilares
+##  O Problema & Os 3 Pilares
 
 Na gestação e no puerpério, **todos olham para o bebê, mas quase ninguém olha para a mãe**. Em entrevista com nossa persona, ela relatou ter ido ao hospital várias vezes passando mal e ouvindo que *"era só da gravidez"* — até descobrir, na terceira ida, que estava com COVID-19.
 
 No **Instituto PROA**, validamos essa dor em campo:
-* **👩🏾🍼 150 mães ouvidas:** relataram solidão, medo de julgamento e barreiras financeiras.
-* **🧠 Psicólogo entrevistado:** Validou a ideia do produto e ajudou na construção de novas features**.
+* ** 150 mães ouvidas:** relataram solidão, medo de julgamento e barreiras financeiras.
+* ** Psicólogo entrevistado:** Validou a ideia do produto e ajudou na construção de novas features**.
 
 ### Os 3 Pilares
-* **🌸 Acolher:** Espaço seguro com conteúdos confiáveis, denúncias e cartas corporativas ao RH.
-* **🌿 Perceber:** Diário emocional, mapa de humor e triagem EPDS com rota imediata para **CVV 188 / SAMU 192**.
-* **🤝 Conectar:** Rodas de conversa, comunidade, Clube de Flores e conexão direta com psicólogas (CRP ativo).
+* ** Acolher:** Espaço seguro com conteúdos confiáveis, denúncias e cartas corporativas ao RH.
+* ** Perceber:** Diário emocional, mapa de humor e triagem EPDS com rota imediata para **CVV 188 / SAMU 192**.
+* ** Conectar:** Rodas de conversa, comunidade, Clube de Flores e conexão direta com psicólogas (CRP ativo).
 
 ---
 
-## 🎨 Design System
+##  Design System
 
 Camada visual centralizada em [`packages/shared/src/styles/floravel-ui.css`](./packages/shared/src/styles/floravel-ui.css) e compartilhada pelos 4 portais com contraste WCAG AA.
 
@@ -95,7 +95,7 @@ Camada visual centralizada em [`packages/shared/src/styles/floravel-ui.css`](./p
 
 ---
 
-## ⚙️ Arquitetura do Front-end
+##  Arquitetura do Front-end
 
 ```mermaid
 flowchart LR
@@ -112,7 +112,7 @@ flowchart LR
 
 ---
 
-## 📁 Estrutura de Pastas
+##  Estrutura de Pastas
 
 ```text
 Froravel-Front/
@@ -130,7 +130,7 @@ Froravel-Front/
 
 ---
 
-## 🛠️ Stack Tecnológica
+##  Stack Tecnológica
 
 **Front-end & UI**  
 <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" /> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" /> <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" /> <img src="https://img.shields.io/badge/JavaScript_ES2023-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" /> <img src="https://img.shields.io/badge/PWA_(Workbox)-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA" />
@@ -146,7 +146,7 @@ Froravel-Front/
 
 ---
 
-## 🚀 Execução Local & Testes
+##  Execução Local & Testes
 
 **Pré-requisitos:** Node.js `>= 20` e npm `>= 10`
 
@@ -162,7 +162,7 @@ npm run test:all        # Suíte de testes (Vitest)
 
 ---
 
-## 👥 Equipe Florável
+##  Equipe Florável
 
 <table align="center">
   <tr>
@@ -221,7 +221,7 @@ npm run test:all        # Suíte de testes (Vitest)
 
 ---
 
-## 🙏 Agradecimentos
+##  Agradecimentos
 
 Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mais especiais da nossa trajetória no **Instituto PROA**.
 
@@ -234,5 +234,5 @@ Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mai
 * **Débora** — obrigado por acreditar no projeto, ajudar no **pitch** e viabilizar as **aulas de AWS** que levaram a Florável para a nuvem.
 * **Aurora** *(Professora de Comunicação)* — obrigado pelo cuidado com nossos currículos e por nos ensinar a comunicar nossa história com verdade.
 * **Cláudia** *(Professora de Projeto)* — obrigado pela condução humana e organizada até a entrega final no **Demo Day**.
-
+* **Bigode** *(Professor 
 > *Levaremos o aprendizado e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
