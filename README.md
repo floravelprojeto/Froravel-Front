@@ -63,7 +63,7 @@ Na gestação e no puerpério, **todos olham para o bebê, mas quase ninguém ol
 
 No **Instituto PROA**, validamos essa dor em campo:
 * **👩🏾🍼 150 mães ouvidas:** relataram solidão, medo de julgamento e barreiras financeiras.
-* **🧠 Psicólogos(as) entrevistados:** validaram o sigilo ético (CFP) e a triagem pela **Escala de Edimburgo (EPDS)**.
+* **🧠 Psicólogo entrevistado:** Validou a ideia do produto e ajudou na construção de novas features**.
 
 ### Os 3 Pilares
 * **🌸 Acolher:** Espaço seguro com conteúdos confiáveis, denúncias e cartas corporativas ao RH.
