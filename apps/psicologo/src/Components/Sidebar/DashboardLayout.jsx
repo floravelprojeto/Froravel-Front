@@ -251,7 +251,7 @@ export default function DashboardLayout() {
             >
               <ChevronLeft size={20} />
             </button>
-            <span className="font-bold text-[#294D33] text-[15px] sm:text-lg truncate">
+            <span className="font-bold text-[#294D33] text-[0.9375rem] sm:text-lg truncate">
               {TITULOS[pathname] || 'Portal do Terapeuta'}
             </span>
           </div>

@@ -1,8 +1,10 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { getApiBase } from '@floravel/shared';
 
 const PsiAccessibilityContext = createContext();
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : getApiBase());
 
 const DEFAULT_PSI_PROFILE = {
   id: null,
@@ -28,6 +30,8 @@ const DEFAULT_PSI_PROFILE = {
   atendimentosSociaisCount: 21,
 };
 
+const FONT_SCALE_FACTORS = { normal: 1, large: 1.12, extra: 1.25, huge: 1.35 };
+
 export function PsiAccessibilityProvider({ children }) {
   const [fontSize, setFontSize] = useState(() => localStorage.getItem('psi_font_size') || 'normal');
   const [colorFilter, setColorFilter] = useState(() => localStorage.getItem('psi_color_filter') || 'none');
@@ -43,6 +47,16 @@ export function PsiAccessibilityProvider({ children }) {
       return DEFAULT_PSI_PROFILE;
     }
   });
+
+  // Escala a fonte na raiz (html): tudo em rem (textos, paddings, botões) cresce junto,
+  // e as classes text-[Npx] são ajustadas via --psi-font-scale no index.css.
+  useEffect(() => {
+    const factor = FONT_SCALE_FACTORS[fontSize] || 1;
+    const root = document.documentElement;
+    root.style.fontSize = `${factor * 100}%`;
+    root.style.setProperty('--psi-font-scale', String(factor));
+    root.dataset.fontScale = fontSize;
+  }, [fontSize]);
 
   useEffect(() => {
     localStorage.setItem('psi_font_size', fontSize);

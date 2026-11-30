@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Heart, CheckCircle2, UserCheck } from 'lucide-react';
 
+import { getApiBase } from '@floravel/shared';
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : getApiBase());
 
 const PARTICIPANTES_PADRAO_SALA = [
   { nome: 'Dra. Helena Souza', codigoPublico: 'FLR-PSI842' },

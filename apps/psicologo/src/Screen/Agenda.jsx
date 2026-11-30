@@ -4,8 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, ChevronLeft, ChevronRight, Video, Calendar, Clock, X, Trash2, CheckCircle2 } from 'lucide-react';
 import { usePsiAccessibility } from '../Components/Accessibility/PsiAccessibilityContext';
 
+import { getApiBase } from '@floravel/shared';
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : '');
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8080' : getApiBase());
 
 // Horários padrão recomendados para acolhimento materno (divididos por turnos harmoniosos)
 const HORARIOS_PADRAO_TURNOS = {

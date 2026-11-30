@@ -2,8 +2,10 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Video, ArrowLeft, Clock, CheckCircle, ChevronLeft, ChevronRight, Loader2, SearchX, GraduationCap, Star, MessageSquareHeart } from 'lucide-react';
 
+import { getApiBase } from "@floravel/shared";
 const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? "http://localhost:8080" : "");
+// Em produção usa o proxy /api-backend do vercel.json (evita bloqueio HTTPS -> HTTP)
+const API_BASE = import.meta.env.VITE_API_URL || (isLocal ? "http://localhost:8080" : getApiBase());
 
 import FilterToolbar from "./FilterToolbar";
 import PsychologistCard from "./PsychologistCard";
